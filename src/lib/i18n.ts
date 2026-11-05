@@ -1,0 +1,855 @@
+export type Lang = "bg" | "en";
+
+export const LANGS: Lang[] = ["bg", "en"];
+export const DEFAULT_LANG: Lang = "bg";
+
+export function isLang(value: string | undefined): value is Lang {
+  return value === "bg" || value === "en";
+}
+
+export function asLang(value: string | undefined): Lang {
+  return isLang(value) ? value : DEFAULT_LANG;
+}
+
+export type ServiceId =
+  | "career-start"
+  | "senior-next-step"
+  | "own-business"
+  | "cv"
+  | "linkedin"
+  | "cv-linkedin-bundle"
+  | "confidence"
+  | "interview"
+  | "salary"
+  | "ai-readiness";
+
+export const SERVICE_IDS: ServiceId[] = [
+  "career-start",
+  "senior-next-step",
+  "own-business",
+  "cv",
+  "linkedin",
+  "cv-linkedin-bundle",
+  "confidence",
+  "interview",
+  "salary",
+  "ai-readiness",
+];
+
+export type Service = {
+  id: ServiceId;
+  group: "path" | "tool";
+  title: string;
+  summary: string;
+  includes: string[];
+  format: string;
+  badge?: string;
+};
+
+type PageMeta = { title: string; description: string };
+
+export type Dict = {
+  langName: string;
+  locale: string;
+  brandTag: string;
+  nav: { home: string; about: string; services: string; contact: string; book: string; menu: string };
+  meta: { home: PageMeta; about: PageMeta; services: PageMeta; contact: PageMeta };
+  home: {
+    eyebrow: string;
+    titleA: string;
+    titleHighlight: string;
+    titleB: string;
+    lead: string;
+    ctaPrimary: string;
+    ctaSecondary: string;
+    heroCardKicker: string;
+    heroCardText: string;
+    stats: { value: string; label: string }[];
+    familiar: { eyebrow: string; title: string; items: string[]; closing: string };
+    paths: {
+      eyebrow: string;
+      title: string;
+      lead: string;
+      cta: string;
+      items: { tag: string; title: string; question: string; points: string[]; serviceId: ServiceId }[];
+    };
+    ai: { eyebrow: string; title: string; lead: string; items: { title: string; text: string }[] };
+    services: { eyebrow: string; title: string; lead: string; cta: string };
+    about: { eyebrow: string; title: string; text: string; cta: string };
+    process: { eyebrow: string; title: string; steps: { title: string; text: string }[] };
+    cta: { title: string; text: string; button: string };
+  };
+  services: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    pathsTitle: string;
+    pathsLead: string;
+    toolsTitle: string;
+    toolsLead: string;
+    included: string;
+    ask: string;
+    pricingNote: string;
+    items: Service[];
+  };
+  about: {
+    eyebrow: string;
+    greeting: string;
+    bio: string[];
+    countriesTitle: string;
+    countries: string[];
+    valuesTitle: string;
+    values: { title: string; text: string }[];
+    approachTitle: string;
+    approach: string;
+  };
+  contact: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    form: {
+      name: string;
+      email: string;
+      interest: string;
+      discoveryOption: string;
+      message: string;
+      messagePlaceholder: string;
+      submit: string;
+      note: string;
+      errorRequired: string;
+      errorEmail: string;
+      subject: string;
+    };
+    info: {
+      emailLabel: string;
+      sessionsLabel: string;
+      sessionsValue: string;
+      languagesLabel: string;
+      languagesValue: string;
+    };
+    discovery: { title: string; text: string };
+  };
+  footer: { tagline: string; rights: string; explore: string; connect: string };
+};
+
+/** Placeholder contact email — replace with Venera's real address. */
+export const CONTACT_EMAIL = "hello@venera-careers.com";
+
+const en: Dict = {
+  langName: "English",
+  locale: "en_US",
+  brandTag: "Career Consulting",
+  nav: {
+    home: "Home",
+    about: "About",
+    services: "Services",
+    contact: "Contact",
+    book: "Book a call",
+    menu: "Menu",
+  },
+  meta: {
+    home: {
+      title: "Venera — IT Career Consulting | Navigate AI with confidence",
+      description:
+        "Career strategy for IT professionals: first steps into tech, senior next moves and starting your own business. CV, LinkedIn, interviews and salary negotiation.",
+    },
+    about: {
+      title: "About Venera — International Recruitment & HR Expert",
+      description:
+        "Venera is an International Recruitment and Strategic HR Expert and career coach helping IT professionals gain clarity, confidence and the tools to reach their goals.",
+    },
+    services: {
+      title: "Career Services for IT Professionals — Venera",
+      description:
+        "Career paths for IT starters, seniors and founders, plus CV and LinkedIn optimization, interview preparation, salary negotiation and confidence coaching.",
+    },
+    contact: {
+      title: "Contact Venera — Book a Free Discovery Call",
+      description:
+        "Book a free 30-minute discovery call or send a message about your IT career, CV, LinkedIn profile or next step.",
+    },
+  },
+  home: {
+    eyebrow: "IT careers · Career strategy · Future of work",
+    titleA: "Navigate your IT career with",
+    titleHighlight: "confidence",
+    titleB: "— not fear of AI.",
+    lead: "Career strategy from someone who has seen hiring from the inside, across international markets. Whether you're taking your first step into tech, aiming for your next senior move or building your own business — we'll make your direction clear and your value impossible to overlook.",
+    ctaPrimary: "Book a free discovery call",
+    ctaSecondary: "Explore services",
+    heroCardKicker: "Reality check",
+    heroCardText:
+      "AI rarely replaces people who know their value and can show it. Let's make sure you're one of them.",
+    stats: [
+      { value: "7+", label: "international markets" },
+      { value: "Startup → Enterprise", label: "companies supported" },
+      { value: "BG · EN", label: "sessions in two languages" },
+    ],
+    familiar: {
+      eyebrow: "Sound familiar?",
+      title: "The questions that keep IT professionals up at night.",
+      items: [
+        "“Is IT really for me — or am I just following the hype?”",
+        "“I'm senior, but I don't know what my next step should be — or how to get there.”",
+        "“With AI everywhere, I'm not sure my skills will still matter in five years.”",
+        "“I want to build something of my own, but I don't know where to start.”",
+      ],
+      closing:
+        "Often it's not a lack of ability. It's a lack of clarity — and a value that isn't visible enough from the outside.",
+    },
+    paths: {
+      eyebrow: "Who I work with",
+      title: "Three paths. One clear direction.",
+      lead: "Support shaped around where you are right now.",
+      cta: "Explore this path",
+      items: [
+        {
+          tag: "01 · First step",
+          title: "Starting in IT",
+          question: "Is a career in tech right for me?",
+          points: [
+            "Explore roles that match your strengths",
+            "Understand the market, realistic entry points and timelines",
+            "Build a step-by-step plan for your first role",
+          ],
+          serviceId: "career-start",
+        },
+        {
+          tag: "02 · Next level",
+          title: "Senior professionals",
+          question: "What's my next step — and how do I get there?",
+          points: [
+            "Map your options: leadership, specialist or pivot",
+            "Position your experience for senior-level roles",
+            "Future-proof your profile in an AI-shaped market",
+          ],
+          serviceId: "senior-next-step",
+        },
+        {
+          tag: "03 · Your own way",
+          title: "Starting your own business",
+          question: "Can I turn my expertise into a business?",
+          points: [
+            "Validate your idea and your offer",
+            "Plan the move from employee to founder or freelancer",
+            "Build confidence, visibility and your first clients",
+          ],
+          serviceId: "own-business",
+        },
+      ],
+    },
+    ai: {
+      eyebrow: "The AI question",
+      title: "AI is changing the work. It doesn't have to change your worth.",
+      lead: "I help you understand how AI and market shifts affect your role — and turn that into an advantage instead of a threat.",
+      items: [
+        {
+          title: "Know what's changing",
+          text: "A clear, honest view of how AI is reshaping roles and skills in your field.",
+        },
+        {
+          title: "Double down on what's human",
+          text: "Judgement, communication, leadership and trust — the skills machines can't fake.",
+        },
+        {
+          title: "Make it visible",
+          text: "A CV, LinkedIn profile and story that show employers exactly why they need you.",
+        },
+      ],
+    },
+    services: {
+      eyebrow: "Services",
+      title: "Practical tools for your next move.",
+      lead: "From a sharper CV to a stronger salary conversation — focused, one-to-one support.",
+      cta: "See all services",
+    },
+    about: {
+      eyebrow: "About",
+      title: "Hey there, I am Venera.",
+      text: "I've built my career as an International Recruitment and Strategic HR Expert, working across the US, UK, UAE, EU, Canada, Switzerland, Armenia and more — supporting companies of every size, from early-stage startups to enterprise-level organisations.",
+      cta: "More about me",
+    },
+    process: {
+      eyebrow: "How it works",
+      title: "Simple, focused, built around you.",
+      steps: [
+        {
+          title: "Free discovery call",
+          text: "30 minutes to talk about where you are, what you want to change and whether we're a good fit.",
+        },
+        {
+          title: "Your clear strategy",
+          text: "We define your direction, your strengths and the concrete steps to get there.",
+        },
+        {
+          title: "Action & support",
+          text: "CV, LinkedIn, interviews, negotiation — we prepare you to move with confidence.",
+        },
+      ],
+    },
+    cta: {
+      title: "Don't leave your next move to chance — or to AI.",
+      text: "Book a free 30-minute discovery call and let's find the step that makes the most sense for you.",
+      button: "Book a free call",
+    },
+  },
+  services: {
+    eyebrow: "Services",
+    title: "Support for wherever you are in your career.",
+    lead: "Choose a path for deeper, longer-term guidance — or a focused service for a specific next step. Not sure? Start with a free discovery call.",
+    pathsTitle: "Career paths",
+    pathsLead: "In-depth guidance for the big decisions.",
+    toolsTitle: "Focused services",
+    toolsLead: "Targeted help for your next move.",
+    included: "What's included",
+    ask: "Ask about this",
+    pricingNote: "Pricing depends on your goals — ask for details in your free call.",
+    items: [
+      {
+        id: "career-start",
+        group: "path",
+        title: "IT Career Start",
+        summary: "For people taking their first step in IT and wondering whether it's for them.",
+        includes: [
+          "Strengths & interests assessment",
+          "Overview of IT roles and realistic entry routes",
+          "Personal 90-day action plan",
+        ],
+        format: "Series of 1:1 sessions · online",
+      },
+      {
+        id: "senior-next-step",
+        group: "path",
+        title: "Senior Next Step",
+        summary: "For experienced professionals ready for their next move — and a plan to get there.",
+        includes: [
+          "Career direction & options mapping",
+          "Positioning for senior and leadership roles",
+          "AI-era skills and market review",
+        ],
+        format: "Series of 1:1 sessions · online",
+      },
+      {
+        id: "own-business",
+        group: "path",
+        title: "From Expert to Founder",
+        summary: "For professionals who want to start their own business or go independent.",
+        includes: [
+          "Idea and offer validation",
+          "Transition plan from employment",
+          "Personal brand and visibility strategy",
+        ],
+        format: "Series of 1:1 sessions · online",
+      },
+      {
+        id: "cv",
+        group: "tool",
+        title: "CV Optimization",
+        summary: "A CV that passes the screening — human and automated — and shows your real value.",
+        includes: ["Recruiter-eye review", "Rewrite focused on impact and results", "ATS-friendly structure"],
+        format: "Done together · online",
+      },
+      {
+        id: "linkedin",
+        group: "tool",
+        title: "LinkedIn Optimization",
+        summary: "A profile that recruiters find, understand and want to contact.",
+        includes: [
+          "Headline, About and experience rewrite",
+          "Keywords for your target roles",
+          "Visibility and networking tips",
+        ],
+        format: "Done together · online",
+      },
+      {
+        id: "cv-linkedin-bundle",
+        group: "tool",
+        title: "CV + LinkedIn Bundle",
+        summary: "Both, aligned into one clear, consistent professional story.",
+        includes: ["Full CV optimization", "Full LinkedIn optimization", "One consistent message across both"],
+        format: "Done together · online",
+        badge: "Best value",
+      },
+      {
+        id: "confidence",
+        group: "tool",
+        title: "Confidence & Emotional Resilience",
+        summary: "For moments of doubt, burnout, rejection or big change — and the fear of being replaced.",
+        includes: [
+          "Understand what's holding you back",
+          "Practical tools for stress and self-doubt",
+          "Rebuild a grounded, confident mindset",
+        ],
+        format: "1:1 session · online",
+      },
+      {
+        id: "interview",
+        group: "tool",
+        title: "Interview Preparation",
+        summary: "Walk in prepared, calm and ready to show why you're the right person.",
+        includes: [
+          "Mock interview with recruiter feedback",
+          "Your key stories and answers",
+          "Technical & behavioural question strategy",
+        ],
+        format: "1:1 session · online",
+      },
+      {
+        id: "salary",
+        group: "tool",
+        title: "Salary Negotiation",
+        summary: "Know your market value and ask for it with confidence.",
+        includes: [
+          "Market and compensation benchmarking",
+          "Negotiation script and strategy",
+          "Role-play of the real conversation",
+        ],
+        format: "1:1 session · online",
+      },
+      {
+        id: "ai-readiness",
+        group: "tool",
+        title: "AI-Readiness Career Check",
+        summary: "An honest look at how AI affects your role — and how to stay ahead.",
+        includes: ["Role and skills risk review", "Skills to develop next", "Personal future-proofing roadmap"],
+        format: "1:1 session · online",
+      },
+    ],
+  },
+  about: {
+    eyebrow: "About me",
+    greeting: "Hey there, I am Venera.",
+    bio: [
+      "I've built my career as an International Recruitment and Strategic HR Expert, working across the US, UK, UAE, EU, Canada, Switzerland, Armenia and more — supporting companies of every size, from early-stage startups to enterprise-level organisations.",
+      "As a coach, I help individuals gain clarity, confidence, and the tools they need to define and achieve their goals. Clients often share that after our sessions, they feel more grounded, capable, and focused.",
+    ],
+    countriesTitle: "Where I've worked",
+    countries: [
+      "United States",
+      "United Kingdom",
+      "UAE",
+      "European Union",
+      "Canada",
+      "Switzerland",
+      "Armenia",
+      "& more",
+    ],
+    valuesTitle: "What clients take away",
+    values: [
+      { title: "Clarity", text: "Knowing what you want — and why." },
+      { title: "Confidence", text: "Trusting your value and showing it." },
+      { title: "Tools", text: "A concrete plan and the means to act on it." },
+    ],
+    approachTitle: "The recruiter's perspective, on your side.",
+    approach:
+      "I know how hiring decisions are made because I've been on the other side of the table. Now I use that perspective to help IT professionals navigate change — including AI — with a clear head and a strong position.",
+  },
+  contact: {
+    eyebrow: "Contact",
+    title: "Let's talk about your next step.",
+    lead: "Book a free 30-minute discovery call or send me a message — I'll get back to you personally.",
+    form: {
+      name: "Name",
+      email: "Email",
+      interest: "I'm interested in",
+      discoveryOption: "Free discovery call",
+      message: "Message",
+      messagePlaceholder: "Tell me a bit about where you are and what you'd like to change.",
+      submit: "Send message",
+      note: "This opens your email app with your message ready to send.",
+      errorRequired: "Please fill in your name, email and message.",
+      errorEmail: "Please enter a valid email address.",
+      subject: "Enquiry",
+    },
+    info: {
+      emailLabel: "Email",
+      sessionsLabel: "Sessions",
+      sessionsValue: "Online, worldwide",
+      languagesLabel: "Languages",
+      languagesValue: "Bulgarian & English",
+    },
+    discovery: {
+      title: "Free discovery call",
+      text: "30 minutes, no commitment. We'll look at where you are and which next step makes the most sense.",
+    },
+  },
+  footer: {
+    tagline: "Career consulting for IT professionals who want to move forward with confidence.",
+    rights: "All rights reserved.",
+    explore: "Explore",
+    connect: "Get in touch",
+  },
+};
+
+const bg: Dict = {
+  langName: "Български",
+  locale: "bg_BG",
+  brandTag: "Кариерно консултиране",
+  nav: {
+    home: "Начало",
+    about: "За мен",
+    services: "Услуги",
+    contact: "Контакт",
+    book: "Запази разговор",
+    menu: "Меню",
+  },
+  meta: {
+    home: {
+      title: "Венера — Кариерно консултиране в IT | Увереност в ерата на AI",
+      description:
+        "Кариерна стратегия за IT професионалисти: първи стъпки в технологиите, следващ ход за senior и собствен бизнес. CV, LinkedIn, интервюта и преговори за заплата.",
+    },
+    about: {
+      title: "За Венера — експерт по международен подбор и HR",
+      description:
+        "Венера е експерт по международен подбор и стратегически HR и кариерен коуч, който помага на IT професионалисти да придобият яснота, увереност и инструменти.",
+    },
+    services: {
+      title: "Кариерни услуги за IT професионалисти — Венера",
+      description:
+        "Кариерни пътища за начинаещи, senior специалисти и предприемачи, оптимизация на CV и LinkedIn, подготовка за интервю, преговори за заплата и увереност.",
+    },
+    contact: {
+      title: "Контакт с Венера — безплатен опознавателен разговор",
+      description:
+        "Запази безплатен 30-минутен разговор или изпрати съобщение за IT кариерата си, CV, LinkedIn профила или следващата си стъпка.",
+    },
+  },
+  home: {
+    eyebrow: "IT кариери · Кариерна стратегия · Бъдещето на работата",
+    titleA: "Насочи IT кариерата си с",
+    titleHighlight: "увереност",
+    titleB: "— не със страх от AI.",
+    lead: "Кариерна стратегия от човек, който познава наемането отвътре — на международни пазари. Независимо дали правиш първата си стъпка в IT, търсиш следващия си ход като senior професионалист или изграждаш собствен бизнес — ще внесем яснота в посоката ти и ще направим стойността ти видима.",
+    ctaPrimary: "Запази безплатен разговор",
+    ctaSecondary: "Разгледай услугите",
+    heroCardKicker: "Истината е",
+    heroCardText:
+      "AI рядко заменя хора, които знаят стойността си и умеят да я покажат. Нека се погрижим ти да си един от тях.",
+    stats: [
+      { value: "7+", label: "международни пазара" },
+      { value: "Стартъп → Корпорация", label: "подкрепени компании" },
+      { value: "BG · EN", label: "сесии на два езика" },
+    ],
+    familiar: {
+      eyebrow: "Звучи ли ти познато?",
+      title: "Въпросите, които не дават покой на IT професионалистите.",
+      items: [
+        "„Наистина ли IT е за мен — или просто следвам тренда?“",
+        "„Senior съм, но не знам каква да е следващата ми стъпка — нито как да стигна до нея.“",
+        "„С AI навсякъде не съм сигурен дали уменията ми ще имат значение след пет години.“",
+        "„Искам да изградя нещо свое, но не знам откъде да започна.“",
+      ],
+      closing:
+        "Често не става дума за липса на умения. Става дума за липса на яснота — и стойност, която не се вижда достатъчно отвън.",
+    },
+    paths: {
+      eyebrow: "С кого работя",
+      title: "Три пътя. Една ясна посока.",
+      lead: "Подкрепа, съобразена с това къде се намираш в момента.",
+      cta: "Виж повече",
+      items: [
+        {
+          tag: "01 · Първа стъпка",
+          title: "Старт в IT",
+          question: "Подходяща ли е кариера в технологиите за мен?",
+          points: [
+            "Откриваме роли, които пасват на силните ти страни",
+            "Разбираш пазара, реалните входни точки и срокове",
+            "Изграждаме план стъпка по стъпка до първата ти роля",
+          ],
+          serviceId: "career-start",
+        },
+        {
+          tag: "02 · Следващо ниво",
+          title: "Senior професионалисти",
+          question: "Каква е следващата ми стъпка — и как да стигна до нея?",
+          points: [
+            "Очертаваме опциите: лидерство, експертиза или промяна",
+            "Позиционираме опита ти за senior роли",
+            "Подготвяме профила ти за пазар, променян от AI",
+          ],
+          serviceId: "senior-next-step",
+        },
+        {
+          tag: "03 · Твоят път",
+          title: "Собствен бизнес",
+          question: "Мога ли да превърна експертизата си в бизнес?",
+          points: [
+            "Проверяваме идеята и предложението ти",
+            "Планираме прехода от служител към предприемач или фрийлансър",
+            "Изграждаме увереност, видимост и първите ти клиенти",
+          ],
+          serviceId: "own-business",
+        },
+      ],
+    },
+    ai: {
+      eyebrow: "Въпросът за AI",
+      title: "AI променя работата. Не е нужно да променя стойността ти.",
+      lead: "Помагам ти да разбереш как AI и промените на пазара влияят на ролята ти — и да превърнеш това в предимство, а не в заплаха.",
+      items: [
+        {
+          title: "Разбери какво се променя",
+          text: "Ясна и честна картина как AI преобразява ролите и уменията във твоята сфера.",
+        },
+        {
+          title: "Заложи на човешкото",
+          text: "Преценка, комуникация, лидерство и доверие — умения, които машините не могат да имитират.",
+        },
+        {
+          title: "Направи го видимо",
+          text: "CV, LinkedIn профил и история, които показват точно защо работодателите имат нужда от теб.",
+        },
+      ],
+    },
+    services: {
+      eyebrow: "Услуги",
+      title: "Практични инструменти за следващия ти ход.",
+      lead: "От по-силно CV до по-уверен разговор за заплата — фокусирана индивидуална подкрепа.",
+      cta: "Виж всички услуги",
+    },
+    about: {
+      eyebrow: "За мен",
+      title: "Здравей, аз съм Венера.",
+      text: "Изградих кариерата си като експерт по международен подбор и стратегически HR, работейки с пазари в САЩ, Великобритания, ОАЕ, ЕС, Канада, Швейцария, Армения и не само — подкрепяйки компании от всякакъв мащаб, от стартиращи стартъпи до големи корпоративни организации.",
+      cta: "Повече за мен",
+    },
+    process: {
+      eyebrow: "Как работим",
+      title: "Просто, фокусирано и съобразено с теб.",
+      steps: [
+        {
+          title: "Безплатен опознавателен разговор",
+          text: "30 минути, в които обсъждаме къде се намираш, какво искаш да промениш и дали сме подходящи един за друг.",
+        },
+        {
+          title: "Ясна стратегия",
+          text: "Определяме посоката, силните ти страни и конкретните стъпки дотам.",
+        },
+        {
+          title: "Действие и подкрепа",
+          text: "CV, LinkedIn, интервюта, преговори — подготвяме те да действаш уверено.",
+        },
+      ],
+    },
+    cta: {
+      title: "Не оставяй следващия си ход на случайността — или на AI.",
+      text: "Запази безплатен 30-минутен разговор и заедно ще намерим стъпката, която има най-много смисъл за теб.",
+      button: "Запази безплатен разговор",
+    },
+  },
+  services: {
+    eyebrow: "Услуги",
+    title: "Подкрепа, където и да се намираш в кариерата си.",
+    lead: "Избери път за по-задълбочена и дългосрочна подкрепа — или конкретна услуга за определена стъпка. Не си сигурен? Започни с безплатен опознавателен разговор.",
+    pathsTitle: "Кариерни пътища",
+    pathsLead: "Задълбочена подкрепа за големите решения.",
+    toolsTitle: "Конкретни услуги",
+    toolsLead: "Насочена помощ за следващия ти ход.",
+    included: "Какво включва",
+    ask: "Попитай за услугата",
+    pricingNote: "Цената зависи от целите ти — попитай в безплатния разговор.",
+    items: [
+      {
+        id: "career-start",
+        group: "path",
+        title: "Старт в IT кариерата",
+        summary: "За хора, които правят първата си стъпка в IT и се питат дали това е за тях.",
+        includes: [
+          "Анализ на силни страни и интереси",
+          "Преглед на IT ролите и реалистичните входни пътища",
+          "Личен 90-дневен план за действие",
+        ],
+        format: "Поредица индивидуални сесии · онлайн",
+      },
+      {
+        id: "senior-next-step",
+        group: "path",
+        title: "Следваща стъпка за senior",
+        summary: "За опитни професионалисти, готови за следващия си ход — и план как да стигнат дотам.",
+        includes: [
+          "Карта на посоките и възможностите",
+          "Позициониране за senior и лидерски роли",
+          "Преглед на уменията и пазара в ерата на AI",
+        ],
+        format: "Поредица индивидуални сесии · онлайн",
+      },
+      {
+        id: "own-business",
+        group: "path",
+        title: "От експерт към предприемач",
+        summary: "За професионалисти, които искат да стартират собствен бизнес или да работят самостоятелно.",
+        includes: [
+          "Проверка на идеята и предложението",
+          "План за прехода от наемна работа",
+          "Стратегия за личен бранд и видимост",
+        ],
+        format: "Поредица индивидуални сесии · онлайн",
+      },
+      {
+        id: "cv",
+        group: "tool",
+        title: "Оптимизация на CV",
+        summary: "CV, което минава през подбора — човешки и автоматизиран — и показва реалната ти стойност.",
+        includes: [
+          "Преглед през погледа на рекрутер",
+          "Пренаписване с фокус върху резултати",
+          "Структура, съвместима с ATS системи",
+        ],
+        format: "Съвместна работа · онлайн",
+      },
+      {
+        id: "linkedin",
+        group: "tool",
+        title: "Оптимизация на LinkedIn",
+        summary: "Профил, който рекрутерите намират, разбират и искат да потърсят.",
+        includes: [
+          "Ново заглавие, раздел „About“ и опит",
+          "Ключови думи за целевите ти роли",
+          "Насоки за видимост и networking",
+        ],
+        format: "Съвместна работа · онлайн",
+      },
+      {
+        id: "cv-linkedin-bundle",
+        group: "tool",
+        title: "Пакет CV + LinkedIn",
+        summary: "И двете, обединени в една ясна и последователна професионална история.",
+        includes: [
+          "Пълна оптимизация на CV",
+          "Пълна оптимизация на LinkedIn",
+          "Едно последователно послание навсякъде",
+        ],
+        format: "Съвместна работа · онлайн",
+        badge: "Най-изгоден",
+      },
+      {
+        id: "confidence",
+        group: "tool",
+        title: "Увереност и емоционална устойчивост",
+        summary: "За моменти на съмнение, прегаряне, отказ или голяма промяна — и страха да бъдеш заменен.",
+        includes: [
+          "Разбираме какво те задържа",
+          "Практични инструменти срещу стрес и съмнения",
+          "Изграждаш стабилна и уверена нагласа",
+        ],
+        format: "Индивидуална сесия · онлайн",
+      },
+      {
+        id: "interview",
+        group: "tool",
+        title: "Подготовка за интервю",
+        summary: "Влез подготвен, спокоен и готов да покажеш защо си точният човек.",
+        includes: [
+          "Симулация на интервю с обратна връзка",
+          "Ключовите ти истории и отговори",
+          "Стратегия за технически и поведенчески въпроси",
+        ],
+        format: "Индивидуална сесия · онлайн",
+      },
+      {
+        id: "salary",
+        group: "tool",
+        title: "Преговори за заплата",
+        summary: "Знай пазарната си стойност и я поискай уверено.",
+        includes: [
+          "Анализ на пазара и възнагражденията",
+          "Сценарий и стратегия за преговорите",
+          "Репетиция на реалния разговор",
+        ],
+        format: "Индивидуална сесия · онлайн",
+      },
+      {
+        id: "ai-readiness",
+        group: "tool",
+        title: "Кариерна проверка за ерата на AI",
+        summary: "Честен поглед как AI влияе на ролята ти — и как да останеш крачка напред.",
+        includes: ["Оценка на ролята и уменията", "Умения, които да развиеш", "Личен план за устойчива кариера"],
+        format: "Индивидуална сесия · онлайн",
+      },
+    ],
+  },
+  about: {
+    eyebrow: "За мен",
+    greeting: "Здравей, аз съм Венера.",
+    bio: [
+      "Изградих кариерата си като експерт по международен подбор и стратегически HR, работейки с пазари в САЩ, Великобритания, ОАЕ, ЕС, Канада, Швейцария, Армения и не само — подкрепяйки компании от всякакъв мащаб, от стартиращи стартъпи до големи корпоративни организации.",
+      "Като коуч помагам на хората да придобият яснота, увереност и инструментите, от които се нуждаят, за да определят и постигнат целите си. Клиентите често споделят, че след нашите сесии се чувстват по-стабилни, по-способни и по-фокусирани.",
+    ],
+    countriesTitle: "Пазари, с които съм работила",
+    countries: ["САЩ", "Великобритания", "ОАЕ", "Европейски съюз", "Канада", "Швейцария", "Армения", "и други"],
+    valuesTitle: "С какво си тръгват клиентите",
+    values: [
+      { title: "Яснота", text: "Знаеш какво искаш — и защо." },
+      { title: "Увереност", text: "Вярваш в стойността си и я показваш." },
+      { title: "Инструменти", text: "Конкретен план и средства да го изпълниш." },
+    ],
+    approachTitle: "Погледът на рекрутера — на твоя страна.",
+    approach:
+      "Знам как се вземат решенията за наемане, защото съм била от другата страна на масата. Днес използвам тази перспектива, за да помагам на IT професионалисти да преминават през промените — включително AI — с ясна глава и силна позиция.",
+  },
+  contact: {
+    eyebrow: "Контакт",
+    title: "Да поговорим за следващата ти стъпка.",
+    lead: "Запази безплатен 30-минутен разговор или ми изпрати съобщение — ще ти отговоря лично.",
+    form: {
+      name: "Име",
+      email: "Имейл",
+      interest: "Интересувам се от",
+      discoveryOption: "Безплатен опознавателен разговор",
+      message: "Съобщение",
+      messagePlaceholder: "Разкажи ми накратко къде се намираш и какво искаш да промениш.",
+      submit: "Изпрати съобщение",
+      note: "Това ще отвори имейл приложението ти с готово съобщение.",
+      errorRequired: "Моля, попълни име, имейл и съобщение.",
+      errorEmail: "Моля, въведи валиден имейл адрес.",
+      subject: "Запитване",
+    },
+    info: {
+      emailLabel: "Имейл",
+      sessionsLabel: "Сесии",
+      sessionsValue: "Онлайн, навсякъде по света",
+      languagesLabel: "Езици",
+      languagesValue: "Български и английски",
+    },
+    discovery: {
+      title: "Безплатен опознавателен разговор",
+      text: "30 минути, без ангажимент. Ще видим къде се намираш и коя следваща стъпка има най-много смисъл.",
+    },
+  },
+  footer: {
+    tagline: "Кариерно консултиране за IT професионалисти, които искат да вървят напред с увереност.",
+    rights: "Всички права запазени.",
+    explore: "Разгледай",
+    connect: "Връзка",
+  },
+};
+
+export const dictionaries: Record<Lang, Dict> = { bg, en };
+
+export function getDict(lang: string | undefined): Dict {
+  return dictionaries[asLang(lang)];
+}
+
+type PageKey = keyof Dict["meta"];
+
+/** Builds head() metadata for a page in the given language. */
+export function pageHead(langParam: string | undefined, page: PageKey) {
+  const lang = asLang(langParam);
+  const d = dictionaries[lang];
+  const m = d.meta[page];
+  return {
+    meta: [
+      { title: m.title },
+      { name: "description", content: m.description },
+      { property: "og:title", content: m.title },
+      { property: "og:description", content: m.description },
+      { property: "og:type", content: "website" },
+      { property: "og:locale", content: d.locale },
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: m.title },
+      { name: "twitter:description", content: m.description },
+    ],
+  };
+}
