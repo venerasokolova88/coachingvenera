@@ -1,0 +1,96 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { Compass, Sparkles, Wrench } from "lucide-react";
+
+import aboutImg from "@/assets/about-conversation.jpg";
+import { CtaBand, SectionHeading } from "@/components/site/Section";
+import { asLang, getDict, pageHead } from "@/lib/i18n";
+
+export const Route = createFileRoute("/$lang/about")({
+  head: ({ params }) => pageHead(params.lang, "about"),
+  component: AboutPage,
+});
+
+const valueIcons = [Compass, Sparkles, Wrench];
+
+function AboutPage() {
+  const lang = asLang(Route.useParams().lang);
+  const a = getDict(lang).about;
+
+  return (
+    <>
+      <section className="relative overflow-hidden bg-hero">
+        <div className="grid-lines pointer-events-none absolute inset-0" />
+        <div className="container-site relative grid items-center gap-14 py-16 md:py-24 lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="animate-fade-up">
+            <p className="eyebrow text-primary">{a.eyebrow}</p>
+            <h1 className="mt-6 text-4xl font-normal leading-[1.08] text-foreground md:text-[3.2rem]">
+              {a.greeting}
+            </h1>
+            <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted-foreground">
+              {a.bio.map((p, i) => (
+                <p key={i} className={i === 0 ? "border-l-2 border-accent pl-5 text-foreground" : undefined}>
+                  {p}
+                </p>
+              ))}
+            </div>
+          </div>
+          <div className="relative animate-fade-up [animation-delay:150ms]">
+            <img
+              src={aboutImg}
+              alt={lang === "bg" ? "Кариерна консултация на светла маса" : "A career coaching session at a bright table"}
+              width={1280}
+              height={960}
+              className="aspect-[4/5] w-full rounded-t-[999px] rounded-b-[2rem] object-cover shadow-lift"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="container-site py-20 md:py-24">
+        <p className="eyebrow text-primary">{a.countriesTitle}</p>
+        <ul className="mt-6 flex flex-wrap gap-3">
+          {a.countries.map((c) => (
+            <li
+              key={c}
+              className="rounded-full border border-border bg-card px-5 py-2.5 text-sm text-card-foreground shadow-soft"
+            >
+              {c}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="bg-secondary/60 py-20 md:py-24">
+        <div className="container-site">
+          <SectionHeading eyebrow="—" title={a.valuesTitle} />
+          <div className="mt-12 grid gap-5 md:grid-cols-3">
+            {a.values.map((v, i) => {
+              const Icon = valueIcons[i] ?? Sparkles;
+              return (
+                <div key={v.title} className="rounded-3xl border border-border bg-card p-8 shadow-soft">
+                  <span className="grid size-11 place-items-center rounded-full bg-primary-soft text-primary">
+                    <Icon className="size-5" />
+                  </span>
+                  <h3 className="mt-8 text-2xl font-normal text-card-foreground">{v.title}</h3>
+                  <p className="mt-2 text-muted-foreground">{v.text}</p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-ink-glow py-20 text-ink-foreground md:py-28">
+        <div className="container-site max-w-4xl">
+          <span className="font-mono text-xs text-accent">// recruiter.perspective</span>
+          <h2 className="mt-5 text-3xl font-normal leading-[1.12] text-ink-foreground md:text-[2.6rem]">
+            {a.approachTitle}
+          </h2>
+          <p className="mt-6 text-xl leading-relaxed text-ink-muted">{a.approach}</p>
+        </div>
+      </section>
+
+      <CtaBand lang={lang} />
+    </>
+  );
+}
