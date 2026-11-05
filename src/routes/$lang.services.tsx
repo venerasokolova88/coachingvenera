@@ -117,27 +117,28 @@ function ServiceCard({ item, lang, featured = false }: { item: Service; lang: La
           </li>
         ))}
       </ul>
-      <div
-        className={cn(
-          "mt-auto flex flex-col gap-4 border-t pt-6",
-          featured ? "border-primary-foreground/15" : "border-border",
-        )}
-        style={{ marginTop: "auto" }}
-      >
-        <span
+      <div className="mt-auto pt-8">
+        <div
           className={cn(
-            "mt-8 font-mono text-[0.65rem] uppercase tracking-[0.14em]",
-            featured ? "text-primary-foreground/70" : "text-muted-foreground",
+            "flex flex-col gap-4 border-t pt-6",
+            featured ? "border-primary-foreground/15" : "border-border",
           )}
         >
-          {item.format}
-        </span>
-        <Button asChild variant={featured ? "signal" : "heroOutline"} size="lg" className="w-full rounded-full">
-          <Link to="/$lang/contact" params={{ lang }} search={{ service: item.id }}>
-            {d.ask}
-            <ArrowRight />
-          </Link>
-        </Button>
+          <span
+            className={cn(
+              "font-mono text-[0.65rem] uppercase tracking-[0.14em]",
+              featured ? "text-primary-foreground/70" : "text-muted-foreground",
+            )}
+          >
+            {item.format}
+          </span>
+          <Button asChild variant={featured ? "signal" : "heroOutline"} size="lg" className="w-full rounded-full">
+            <Link to="/$lang/contact" params={{ lang }} search={{ service: item.id }}>
+              {d.ask}
+              <ArrowRight />
+            </Link>
+          </Button>
+        </div>
       </div>
     </article>
   );
