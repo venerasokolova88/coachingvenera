@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { asLang, CONTACT_EMAIL, getDict, pageHead, SERVICE_IDS, type ServiceId } from "@/lib/i18n";
+import { asLang, CALENDLY_URL, CONTACT_EMAIL, getDict, pageHead, SERVICE_IDS, type ServiceId } from "@/lib/i18n";
 
 const searchSchema = z.object({
   service: z
@@ -71,6 +71,11 @@ function ContactPage() {
               <h2 className="text-lg font-normal">{c.discovery.title}</h2>
             </div>
             <p className="mt-4 leading-relaxed text-primary-foreground/80">{c.discovery.text}</p>
+            <Button asChild variant="signal" size="lg" className="mt-6 rounded-full">
+              <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
+                {c.discovery.button}
+              </a>
+            </Button>
           </div>
 
           <dl className="mt-8 space-y-5">

@@ -127,7 +127,7 @@ export type Dict = {
       languagesLabel: string;
       languagesValue: string;
     };
-    discovery: { title: string; text: string };
+    discovery: { title: string; text: string; button: string };
   };
   footer: { tagline: string; rights: string; explore: string; connect: string };
 };
@@ -474,6 +474,7 @@ const en: Dict = {
     discovery: {
       title: "Free discovery call",
       text: "30 minutes, no commitment. We'll look at where you are and which next step makes the most sense.",
+      button: "Pick a time",
     },
   },
   footer: {
@@ -819,6 +820,7 @@ const bg: Dict = {
     discovery: {
       title: "Безплатен опознавателен разговор",
       text: "30 минути, без ангажимент. Ще видим къде се намираш и коя следваща стъпка има най-много смисъл.",
+      button: "Избери час",
     },
   },
   footer: {
