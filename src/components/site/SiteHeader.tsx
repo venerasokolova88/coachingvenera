@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { getDict, type Lang } from "@/lib/i18n";
+import { CALENDLY_URL, getDict, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { Logo } from "./Logo";
@@ -48,9 +48,9 @@ export function SiteHeader({ lang }: { lang: Lang }) {
         <div className="hidden items-center gap-5 lg:flex">
           <LanguageSwitcher lang={lang} />
           <Button asChild variant="hero" size="default" className="px-5">
-            <Link to="/$lang/contact" params={{ lang }}>
+            <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
               {d.nav.book}
-            </Link>
+            </a>
           </Button>
         </div>
 
@@ -79,9 +79,14 @@ export function SiteHeader({ lang }: { lang: Lang }) {
                   </Link>
                 ))}
                 <Button asChild variant="hero" size="xl" className="mt-4">
-                  <Link to="/$lang/contact" params={{ lang }} onClick={() => setOpen(false)}>
+                  <a
+                    href={CALENDLY_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setOpen(false)}
+                  >
                     {d.nav.book}
-                  </Link>
+                  </a>
                 </Button>
               </div>
             </SheetContent>
