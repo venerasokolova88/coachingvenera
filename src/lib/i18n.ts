@@ -135,6 +135,9 @@ export type Dict = {
 /** Placeholder contact email — replace with Venera's real address. */
 export const CONTACT_EMAIL = "venerasokolova@gmail.com";
 
+/** Venera's Calendly booking page for the free discovery call. */
+export const CALENDLY_URL = "https://calendly.com/venerasokolova/discovery-call";
+
 const en: Dict = {
   langName: "English",
   locale: "en_US",
