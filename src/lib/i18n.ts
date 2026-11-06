@@ -133,7 +133,7 @@ export type Dict = {
 };
 
 /** Placeholder contact email — replace with Venera's real address. */
-export const CONTACT_EMAIL = "hello@venera-careers.com";
+export const CONTACT_EMAIL = "venerasokolova@gmail.com";
 
 const en: Dict = {
   langName: "English",

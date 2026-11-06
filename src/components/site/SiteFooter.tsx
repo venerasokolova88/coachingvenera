@@ -50,7 +50,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
             className="mt-5 flex items-center gap-2 text-sm text-ink-muted transition-colors hover:text-ink-foreground"
           >
             <Mail className="size-4" />
-            {CONTACT_EMAIL}
+            {CONTACT_EMAIL}{"\u00a0"}
           </a>
           <div className="mt-6">
             <LanguageSwitcher lang={lang} inverted />
