@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Compass, Sparkles, Wrench } from "lucide-react";
 
-import aboutImg from "@/assets/about-conversation.jpg";
+import aboutImg from "@/assets/venera-consultation.png.asset.json";
 import { CtaBand, SectionHeading } from "@/components/site/Section";
 import { asLang, getDict, pageHead } from "@/lib/i18n";
 
@@ -36,11 +36,11 @@ function AboutPage() {
           </div>
           <div className="relative animate-fade-up [animation-delay:150ms]">
             <img
-              src={aboutImg}
-              alt={lang === "bg" ? "Кариерна консултация на светла маса" : "A career coaching session at a bright table"}
-              width={1280}
-              height={960}
-              className="aspect-[4/5] w-full rounded-t-[999px] rounded-b-[2rem] object-cover shadow-lift"
+              src={aboutImg.url}
+              alt={lang === "bg" ? "Венера по време на кариерна консултация с клиент" : "Venera during a career consultation with a client"}
+              width={406}
+              height={414}
+              className="aspect-square w-full rounded-t-[999px] rounded-b-[2rem] object-cover shadow-lift"
             />
           </div>
         </div>
