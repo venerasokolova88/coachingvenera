@@ -6,7 +6,7 @@ import heroImg from "@/assets/hero-workspace.jpg";
 import { CtaBand, SectionHeading } from "@/components/site/Section";
 import { serviceIcons } from "@/components/site/service-icons";
 import { Button } from "@/components/ui/button";
-import { asLang, getDict, pageHead } from "@/lib/i18n";
+import { asLang, CALENDLY_URL, getDict, pageHead } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/$lang/")({
@@ -39,10 +39,10 @@ function HomePage() {
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Button asChild variant="hero" size="xl">
-                <Link to="/$lang/contact" params={{ lang }}>
+                <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
                   {h.ctaPrimary}
                   <ArrowRight />
-                </Link>
+                </a>
               </Button>
               <Button asChild variant="heroOutline" size="xl">
                 <Link to="/$lang/services" params={{ lang }}>

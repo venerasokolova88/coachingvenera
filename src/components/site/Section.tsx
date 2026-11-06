@@ -1,10 +1,9 @@
-import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import stairs from "@/assets/next-step-stairs.jpg";
-import { getDict, type Lang } from "@/lib/i18n";
+import { CALENDLY_URL, getDict, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export function SectionHeading({
@@ -63,10 +62,10 @@ export function CtaBand({ lang }: { lang: Lang }) {
           </div>
           <div className="lg:justify-self-end">
             <Button asChild variant="signal" size="xl">
-              <Link to="/$lang/contact" params={{ lang }}>
+              <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
                 {d.button}
                 <ArrowRight />
-              </Link>
+              </a>
             </Button>
           </div>
         </div>
