@@ -7,7 +7,7 @@ export function LanguageSwitcher({ lang, inverted = false }: { lang: Lang; inver
   return (
     <div
       className={cn(
-        "flex items-center gap-1 rounded-full border p-0.5 font-mono text-[0.68rem] uppercase tracking-[0.14em]",
+        "inline-flex w-fit items-center gap-1 rounded-full border p-0.5 font-mono text-[0.68rem] uppercase tracking-[0.14em]",
         inverted ? "border-ink-border" : "border-border",
       )}
       aria-label="Language"
