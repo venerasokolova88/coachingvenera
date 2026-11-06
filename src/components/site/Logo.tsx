@@ -23,7 +23,7 @@ export function Logo({ lang, inverted = false }: { lang: Lang; inverted?: boolea
               : "font-display text-lg font-medium tracking-tight text-foreground"
           }
         >
-          {lang === "bg" ? "Венера" : "Venera"}
+          {lang === "bg" ? "Кариера с Венера" : "Venera"}
         </span>
         <span
           className={
