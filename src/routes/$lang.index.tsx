@@ -1,8 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, Star } from "lucide-react";
 
 import aboutImg from "@/assets/about-conversation.jpg";
 import heroImg from "@/assets/hero-workspace.jpg";
+import reviewDimitar from "@/assets/review-dimitar-dimitrov.png.asset.json";
+import reviewGeorgi from "@/assets/review-georgi-vidinski.png.asset.json";
+import reviewKyazim from "@/assets/review-kyazim-aliev.png.asset.json";
+import reviewSilvia from "@/assets/review-silvia-yudakova.png.asset.json";
 import { CtaBand, SectionHeading } from "@/components/site/Section";
 import { serviceIcons } from "@/components/site/service-icons";
 import { Button } from "@/components/ui/button";
@@ -13,6 +17,13 @@ export const Route = createFileRoute("/$lang/")({
   head: ({ params }) => pageHead(params.lang, "home"),
   component: HomePage,
 });
+
+const reviewAvatars: Record<string, string> = {
+  kyazim: reviewKyazim.url,
+  silvia: reviewSilvia.url,
+  dimitar: reviewDimitar.url,
+  georgi: reviewGeorgi.url,
+};
 
 function HomePage() {
   const lang = asLang(Route.useParams().lang);
@@ -302,6 +313,45 @@ function HomePage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      {/* Client reviews */}
+      <section className="bg-secondary/60 py-20 md:py-28">
+        <div className="container-site">
+          <SectionHeading eyebrow={h.reviews.eyebrow} title={h.reviews.title} lead={h.reviews.lead} align="center" />
+          <div className="mt-14 grid gap-5 md:grid-cols-2">
+            {h.reviews.items.map((r) => (
+              <figure
+                key={r.name}
+                className="flex flex-col rounded-[1.75rem] border border-border bg-card p-8 shadow-soft transition-transform hover:-translate-y-1"
+              >
+                <div className="flex items-center gap-1" aria-label="5.0">
+                  {Array.from({ length: 5 }).map((_, i) => (
+                    <Star key={i} className="size-4 fill-accent text-accent" />
+                  ))}
+                </div>
+                <blockquote className="mt-5 flex-1 leading-relaxed text-card-foreground">{r.text}</blockquote>
+                <figcaption className="mt-7 flex items-center gap-4 border-t border-border pt-6">
+                  <img
+                    src={reviewAvatars[r.avatarKey]}
+                    alt={r.name}
+                    loading="lazy"
+                    width={128}
+                    height={128}
+                    className="size-12 rounded-full object-cover"
+                  />
+                  <div className="min-w-0">
+                    <p className="font-medium text-card-foreground">{r.name}</p>
+                    <p className="truncate text-sm text-muted-foreground">{r.role}</p>
+                  </div>
+                  <span className="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-foreground">
+                    {r.service}
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
       </section>
 
       <CtaBand lang={lang} />

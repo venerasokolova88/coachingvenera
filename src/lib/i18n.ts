@@ -77,6 +77,12 @@ export type Dict = {
     services: { eyebrow: string; title: string; lead: string; cta: string };
     about: { eyebrow: string; title: string; text: string; cta: string };
     process: { eyebrow: string; title: string; steps: { title: string; text: string }[] };
+    reviews: {
+      eyebrow: string;
+      title: string;
+      lead: string;
+      items: { name: string; role: string; service: string; date: string; text: string; avatarKey: string }[];
+    };
     cta: { title: string; text: string; button: string };
   };
   services: {
@@ -287,6 +293,45 @@ const en: Dict = {
         {
           title: "Action & support",
           text: "CV, LinkedIn, interviews, negotiation — we prepare you to move with confidence.",
+        },
+      ],
+    },
+    reviews: {
+      eyebrow: "Client words",
+      title: "What clients say after working together.",
+      lead: "Real feedback from professionals who took their next step with clarity and confidence.",
+      items: [
+        {
+          name: "Kyazim Aliev",
+          role: "Quality Assurance Engineer at Wiener Games",
+          service: "Career Development Coaching",
+          date: "November 2026",
+          text: "I'd like to recognize Venera for her outstanding work. Her attention to detail is remarkable, and she brings genuine dedication to every person she works with, always with a high level of professionalism. It's a real pleasure working with her. Thank you, Venera!",
+          avatarKey: "kyazim",
+        },
+        {
+          name: "Silvia Yudakova",
+          role: "Digital Marketing & Performance Strategy | Team Leadership",
+          service: "HR Consulting",
+          date: "July 2026",
+          text: "Venera is an absolutely amazing recruiter and career consultant. She is professional, highly insightful, and incredibly generous with her time and knowledge. She blends profound recruitment expertise with a truly supportive, human approach. If you are looking for a consultant who genuinely cares about your success and delivers real results, she's the one.",
+          avatarKey: "silvia",
+        },
+        {
+          name: "Dimitar Dimitrov",
+          role: "Senior Project and Programme Manager | PSM I",
+          service: "Career Development Coaching",
+          date: "October 2026",
+          text: "Venera is an incredible person who assists people in their journey of finding the best version of themselves. She has a rare ability to motivate in a way that's both inspiring and, sometimes, exactly what you need to hear. She reviewed my CV and showed me how to turn my experience into measurable results, and she helped me immensely in getting my perspective in order for my career search.",
+          avatarKey: "dimitar",
+        },
+        {
+          name: "Georgi Vidinski",
+          role: "Senior .NET Software Developer | Software Architect | Azure & DevOps",
+          service: "Career Development Coaching",
+          date: "July 2026",
+          text: "Working with Venera was one of the best investments I made in my career. Her expertise in career consulting is exceptional. She took the time to understand my professional background, identify my strengths, and present them in a way that reflects my values. She provided practical, personalized guidance that increased my confidence and gave me a clear direction for my career goals.",
+          avatarKey: "georgi",
         },
       ],
     },
@@ -634,6 +679,45 @@ const bg: Dict = {
         {
           title: "Действие и подкрепа",
           text: "CV, LinkedIn, интервюта, преговори — подготвяме те да действаш уверено.",
+        },
+      ],
+    },
+    reviews: {
+      eyebrow: "Думи на клиенти",
+      title: "Какво казват клиентите след работата ни заедно.",
+      lead: "Истински отзиви от професионалисти, които направиха следващата си стъпка с яснота и увереност.",
+      items: [
+        {
+          name: "Кязим Алиев",
+          role: "Инженер по осигуряване на качеството в Wiener Games",
+          service: "Кариерно коучинг",
+          date: "Ноември 2026",
+          text: "Искам да отбележа изключителната работа на Венера. Вниманието ѝ към детайла е забележително, а тя подхожда с истинска отдаденост към всеки човек, с когото работи, винаги с висок професионализъм. Истинско удоволствие е да работиш с нея. Благодаря ти, Венера!",
+          avatarKey: "kyazim",
+        },
+        {
+          name: "Силвия Юдакова",
+          role: "Дигитален маркетинг и стратегия | Лидерство на екипи",
+          service: "HR консултиране",
+          date: "Юли 2026",
+          text: "Венера е изключителен рекрутър и кариерен консултант. Професионална, проницателна и невероятно щедра с времето и знанията си. Съчетава дълбока експертиза в подбора с истински човешки и подкрепящ подход. Ако търсите консултант, на когото наистина му пука за вашия успех и който постига реални резултати — това е тя.",
+          avatarKey: "silvia",
+        },
+        {
+          name: "Димитър Димитров",
+          role: "Старши проектен и програмен мениджър | PSM I",
+          service: "Кариерно коучинг",
+          date: "Октомври 2026",
+          text: "Венера е невероятен човек, който помага на хората в пътя им към най-добрата им версия. Има рядката способност да мотивира по начин, който е едновременно вдъхновяващ и понякога точно това, което трябва да чуеш. Прегледа CV-то ми и ми показа как да превърна опита си в измерими резултати, и ми помогна изключително много да подредя приоритетите си в търсенето на работа.",
+          avatarKey: "dimitar",
+        },
+        {
+          name: "Георги Видински",
+          role: "Старши .NET разработчик | Софтуерен архитект | Azure & DevOps",
+          service: "Кариерно коучинг",
+          date: "Юли 2026",
+          text: "Работата с Венера беше една от най-добрите инвестиции в кариерата ми. Експертизата ѝ в кариерното консултиране е изключителна. Отдели време да разбере професионалния ми опит, да открие силните ми страни и да ги представи така, че да отразяват ценностите ми. Даде ми практични, персонални насоки, които повишиха увереността ми и ми дадоха ясна посока за кариерните ми цели.",
+          avatarKey: "georgi",
         },
       ],
     },
