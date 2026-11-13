@@ -113,7 +113,6 @@ export type Dict = {
     eyebrow: string;
     title: string;
     lead: string;
-    emailCard: { title: string; text: string; button: string };
     info: {
       emailLabel: string;
       sessionsLabel: string;
@@ -484,11 +483,6 @@ const en: Dict = {
     eyebrow: "Contact",
     title: "Let's talk about your next step.",
     lead: "Book a free 30-minute discovery call or send me a message — I'll get back to you personally.",
-    emailCard: {
-      title: "Write to me",
-      text: "Tell me where you are and what you'd like to change — I read and answer every message personally.",
-      button: "Send an email",
-    },
     info: {
       emailLabel: "Email",
       sessionsLabel: "Sessions",
@@ -861,11 +855,6 @@ const bg: Dict = {
     eyebrow: "Контакт",
     title: "Да поговорим за следващата ти стъпка.",
     lead: "Запази безплатен 30-минутен разговор или ми изпрати съобщение — ще ти отговоря лично.",
-    emailCard: {
-      title: "Пиши ми",
-      text: "Разкажи ми къде се намираш и какво искаш да промениш",
-      button: "Изпрати имейл",
-    },
     info: {
       emailLabel: "Имейл",
       sessionsLabel: "Сесии",

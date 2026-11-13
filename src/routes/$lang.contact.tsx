@@ -24,28 +24,7 @@ function ContactPage() {
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{c.lead}</p>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-2">
-          <div className="rounded-3xl border border-border bg-card p-7 shadow-lift md:p-9">
-            <div className="flex items-center gap-3">
-              <span className="grid size-10 place-items-center rounded-full bg-accent text-accent-foreground">
-                <Mail className="size-5" />
-              </span>
-              <h2 className="text-lg font-normal text-foreground">{c.emailCard.title}</h2>
-            </div>
-            <p className="mt-4 leading-relaxed text-muted-foreground">{c.emailCard.text}</p>
-            <a
-              href={`mailto:${CONTACT_EMAIL}`}
-              className="mt-5 inline-block text-lg text-foreground underline-offset-4 hover:underline"
-            >
-              {CONTACT_EMAIL}
-            </a>
-            <div>
-              <Button asChild variant="hero" size="lg" className="mt-6 rounded-full">
-                <a href={`mailto:${CONTACT_EMAIL}`}>{c.emailCard.button}</a>
-              </Button>
-            </div>
-          </div>
-
+        <div className="mt-12">
           <div className="rounded-3xl bg-primary p-7 text-primary-foreground shadow-lift md:p-9">
             <div className="flex items-center gap-3">
               <span className="grid size-10 place-items-center rounded-full bg-accent text-accent-foreground">
