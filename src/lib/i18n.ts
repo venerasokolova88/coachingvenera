@@ -113,19 +113,7 @@ export type Dict = {
     eyebrow: string;
     title: string;
     lead: string;
-    form: {
-      name: string;
-      email: string;
-      interest: string;
-      discoveryOption: string;
-      message: string;
-      messagePlaceholder: string;
-      submit: string;
-      note: string;
-      errorRequired: string;
-      errorEmail: string;
-      subject: string;
-    };
+    emailCard: { title: string; text: string; button: string };
     info: {
       emailLabel: string;
       sessionsLabel: string;
@@ -496,18 +484,10 @@ const en: Dict = {
     eyebrow: "Contact",
     title: "Let's talk about your next step.",
     lead: "Book a free 30-minute discovery call or send me a message — I'll get back to you personally.",
-    form: {
-      name: "Name",
-      email: "Email",
-      interest: "I'm interested in",
-      discoveryOption: "Free discovery call",
-      message: "Message",
-      messagePlaceholder: "Tell me a bit about where you are and what you'd like to change.",
-      submit: "Send message",
-      note: "This opens your email app with your message ready to send.",
-      errorRequired: "Please fill in your name, email and message.",
-      errorEmail: "Please enter a valid email address.",
-      subject: "Enquiry",
+    emailCard: {
+      title: "Write to me",
+      text: "Tell me where you are and what you'd like to change — I read and answer every message personally.",
+      button: "Send an email",
     },
     info: {
       emailLabel: "Email",
@@ -881,18 +861,10 @@ const bg: Dict = {
     eyebrow: "Контакт",
     title: "Да поговорим за следващата ти стъпка.",
     lead: "Запази безплатен 30-минутен разговор или ми изпрати съобщение — ще ти отговоря лично.",
-    form: {
-      name: "Име",
-      email: "Имейл",
-      interest: "Интересувам се от",
-      discoveryOption: "Безплатен опознавателен разговор",
-      message: "Съобщение",
-      messagePlaceholder: "Разкажи ми накратко къде се намираш и какво искаш да промениш.",
-      submit: "Изпрати съобщение",
-      note: "Това ще отвори имейл приложението ти с готово съобщение.",
-      errorRequired: "Моля, попълни име, имейл и съобщение.",
-      errorEmail: "Моля, въведи валиден имейл адрес.",
-      subject: "Запитване",
+    emailCard: {
+      title: "Пиши ми",
+      text: "Разкажи ми къде се намираш и какво искаш да промениш — чета и отговарям лично на всяко съобщение.",
+      button: "Изпрати имейл",
     },
     info: {
       emailLabel: "Имейл",

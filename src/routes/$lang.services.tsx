@@ -133,7 +133,7 @@ function ServiceCard({ item, lang, featured = false }: { item: Service; lang: La
             {item.format}
           </span>
           <Button asChild variant={featured ? "signal" : "heroOutline"} size="lg" className="w-full rounded-full">
-            <Link to="/$lang/contact" params={{ lang }} search={{ service: item.id }}>
+            <Link to="/$lang/contact" params={{ lang }}>
               {d.ask}
               <ArrowRight />
             </Link>
