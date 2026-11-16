@@ -36,6 +36,11 @@ export function SiteFooter({ lang }: { lang: Lang }) {
               </Link>
             </li>
             <li>
+              <Link to="/$lang/courses" params={{ lang }} className={linkClass}>
+                {d.nav.courses}
+              </Link>
+            </li>
+            <li>
               <Link to="/$lang/contact" params={{ lang }} className={linkClass}>
                 {d.nav.contact}
               </Link>

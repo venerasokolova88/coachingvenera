@@ -14,6 +14,7 @@ import { Route as LangRouteImport } from './routes/$lang'
 import { Route as LangIndexRouteImport } from './routes/$lang.index'
 import { Route as LangAboutRouteImport } from './routes/$lang.about'
 import { Route as LangContactRouteImport } from './routes/$lang.contact'
+import { Route as LangCoursesRouteImport } from './routes/$lang.courses'
 import { Route as LangServicesRouteImport } from './routes/$lang.services'
 
 const IndexRoute = IndexRouteImport.update({
@@ -41,6 +42,11 @@ const LangContactRoute = LangContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => LangRoute,
 } as any)
+const LangCoursesRoute = LangCoursesRouteImport.update({
+  id: '/courses',
+  path: '/courses',
+  getParentRoute: () => LangRoute,
+} as any)
 const LangServicesRoute = LangServicesRouteImport.update({
   id: '/services',
   path: '/services',
@@ -52,6 +58,7 @@ export interface FileRoutesByFullPath {
   '/$lang': typeof LangRouteWithChildren
   '/$lang/about': typeof LangAboutRoute
   '/$lang/contact': typeof LangContactRoute
+  '/$lang/courses': typeof LangCoursesRoute
   '/$lang/services': typeof LangServicesRoute
   '/$lang/': typeof LangIndexRoute
 }
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/$lang/about': typeof LangAboutRoute
   '/$lang/contact': typeof LangContactRoute
+  '/$lang/courses': typeof LangCoursesRoute
   '/$lang/services': typeof LangServicesRoute
   '/$lang': typeof LangIndexRoute
 }
@@ -68,6 +76,7 @@ export interface FileRoutesById {
   '/$lang': typeof LangRouteWithChildren
   '/$lang/about': typeof LangAboutRoute
   '/$lang/contact': typeof LangContactRoute
+  '/$lang/courses': typeof LangCoursesRoute
   '/$lang/services': typeof LangServicesRoute
   '/$lang/': typeof LangIndexRoute
 }
@@ -78,16 +87,24 @@ export interface FileRouteTypes {
     | '/$lang'
     | '/$lang/about'
     | '/$lang/contact'
+    | '/$lang/courses'
     | '/$lang/services'
     | '/$lang/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/$lang/about' | '/$lang/contact' | '/$lang/services' | '/$lang'
+  to:
+    | '/'
+    | '/$lang/about'
+    | '/$lang/contact'
+    | '/$lang/courses'
+    | '/$lang/services'
+    | '/$lang'
   id:
     | '__root__'
     | '/'
     | '/$lang'
     | '/$lang/about'
     | '/$lang/contact'
+    | '/$lang/courses'
     | '/$lang/services'
     | '/$lang/'
   fileRoutesById: FileRoutesById
@@ -134,6 +151,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangContactRouteImport
       parentRoute: typeof LangRoute
     }
+    '/$lang/courses': {
+      id: '/$lang/courses'
+      path: '/courses'
+      fullPath: '/$lang/courses'
+      preLoaderRoute: typeof LangCoursesRouteImport
+      parentRoute: typeof LangRoute
+    }
     '/$lang/services': {
       id: '/$lang/services'
       path: '/services'
@@ -147,6 +171,7 @@ declare module '@tanstack/react-router' {
 interface LangRouteChildren {
   LangAboutRoute: typeof LangAboutRoute
   LangContactRoute: typeof LangContactRoute
+  LangCoursesRoute: typeof LangCoursesRoute
   LangServicesRoute: typeof LangServicesRoute
   LangIndexRoute: typeof LangIndexRoute
 }
@@ -154,6 +179,7 @@ interface LangRouteChildren {
 const LangRouteChildren: LangRouteChildren = {
   LangAboutRoute: LangAboutRoute,
   LangContactRoute: LangContactRoute,
+  LangCoursesRoute: LangCoursesRoute,
   LangServicesRoute: LangServicesRoute,
   LangIndexRoute: LangIndexRoute,
 }

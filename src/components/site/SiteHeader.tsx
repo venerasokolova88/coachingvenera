@@ -17,6 +17,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
     { to: "/$lang", label: d.nav.home, exact: true },
     { to: "/$lang/about", label: d.nav.about, exact: false },
     { to: "/$lang/services", label: d.nav.services, exact: false },
+    { to: "/$lang/courses", label: d.nav.courses, exact: false },
     { to: "/$lang/contact", label: d.nav.contact, exact: false },
   ] as const;
 
@@ -30,7 +31,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
       <div className="container-site flex h-16 items-center justify-between gap-6 md:h-20">
         <Logo lang={lang} />
 
-        <nav className="hidden items-center gap-8 lg:flex">
+        <nav className="hidden items-center gap-5 xl:gap-8 lg:flex">
           {links.map((l) => (
             <Link
               key={l.to}

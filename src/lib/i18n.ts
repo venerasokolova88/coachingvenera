@@ -52,8 +52,20 @@ export type Dict = {
   langName: string;
   locale: string;
   brandTag: string;
-  nav: { home: string; about: string; services: string; contact: string; book: string; menu: string };
-  meta: { home: PageMeta; about: PageMeta; services: PageMeta; contact: PageMeta };
+  nav: { home: string; about: string; services: string; courses: string; contact: string; book: string; menu: string };
+  meta: { home: PageMeta; about: PageMeta; services: PageMeta; courses: PageMeta; contact: PageMeta };
+  courses: {
+    title: string;
+    courseTitle: string;
+    format: string;
+    included: string;
+    topics: string[];
+    priceLabel: string;
+    registration: string;
+    button: string;
+    emailSubject: string;
+    imageAlt: string;
+  };
   home: {
     eyebrow: string;
     titleA: string;
@@ -130,6 +142,7 @@ export const CONTACT_EMAIL = "venerasokolova@gmail.com";
 
 /** Venera's Calendly booking page for the free discovery call. */
 export const CALENDLY_URL = "https://calendly.com/venerasokolova/discovery-call";
+export const CV_COURSE_PRICE_EUR = 35;
 
 const en: Dict = {
   langName: "English",
@@ -139,11 +152,16 @@ const en: Dict = {
     home: "Home",
     about: "About",
     services: "Services",
+    courses: "Courses",
     contact: "Contact",
     book: "Book a call",
     menu: "Menu",
   },
   meta: {
+    courses: {
+      title: "Courses — Venera | Successful CV Fundamentals",
+      description: "Online CV workshop with Venera: ATS, structure, keywords and measurable achievements. €35. Contact Venera for dates and registration.",
+    },
     home: {
       title: "Venera — IT Career Consulting | Navigate AI with confidence",
       description:
@@ -164,6 +182,27 @@ const en: Dict = {
       description:
         "Book a free 30-minute discovery call or send a message about your IT career, CV, LinkedIn profile or next step.",
     },
+  },
+  courses: {
+    title: "Courses",
+    courseTitle: "Successful CV Fundamentals",
+    format: "Online workshop",
+    included: "What you'll learn",
+    topics: [
+      "What an ATS is and how to make it work for you.",
+      "Effective CV structure and formatting.",
+      "Strategic use of keywords.",
+      "Turning your experience into measurable results.",
+      "Choosing the right template and font.",
+      "Organising your experience and choosing the right CV length.",
+      "What recruiters look for — insights from the other side of the table.",
+      "Tailoring your CV to each position so it meets the requirements.",
+    ],
+    priceLabel: "Course price",
+    registration: "Email me for dates and registration.",
+    button: "Enquire by email",
+    emailSubject: "Registration: Successful CV Fundamentals",
+    imageAlt: "Bulgarian course poster for the online workshop Successful CV Fundamentals, listing the workshop topics.",
   },
   home: {
     eyebrow: "IT careers · Career strategy · Future of work",
@@ -512,11 +551,16 @@ const bg: Dict = {
     home: "Начало",
     about: "За мен",
     services: "Услуги",
+    courses: "Курсове",
     contact: "Контакт",
     book: "Запази разговор",
     menu: "Меню",
   },
   meta: {
+    courses: {
+      title: "Курсове — Кариери с Венера | Основи на успешното CV",
+      description: "Онлайн обучение за успешно CV: ATS, структура, ключови думи и измерими резултати. Цена: 35 евро. Пиши на Венера за дати и записване.",
+    },
     home: {
       title: "Венера — Кариерно консултиране в IT | Увереност в ерата на AI",
       description:
@@ -537,6 +581,27 @@ const bg: Dict = {
       description:
         "Запази безплатен 30-минутен разговор или изпрати съобщение за IT кариерата си, CV, LinkedIn профила или следващата си стъпка.",
     },
+  },
+  courses: {
+    title: "Курсове",
+    courseTitle: "Основи на успешното CV",
+    format: "Онлайн обучение",
+    included: "В обучението ще научиш",
+    topics: [
+      "Какво е ATS и как да стане наш приятел.",
+      "Ефективно структуриране и форматиране.",
+      "Стратегическо използване на ключови думи.",
+      "Превръщане на опита в измерими резултати.",
+      "Избиране на подходящ шаблон и шрифт.",
+      "Подредба на опита и дължина на CV-то.",
+      "Какво иска да открие рекрутерът — тънкости от кухнята.",
+      "Как да променим CV-то си за всяка следваща позиция, така че да отговаря на критериите.",
+    ],
+    priceLabel: "Цена на курса",
+    registration: "За записване и дати — пиши ми.",
+    button: "Пиши ми за записване",
+    emailSubject: "Записване: Основи на успешното CV",
+    imageAlt: "Плакат за онлайн обучението Основи на успешното CV с темите, включени в курса.",
   },
   home: {
     eyebrow: "IT кариери · Кариерна стратегия · Бъдещето на работата",

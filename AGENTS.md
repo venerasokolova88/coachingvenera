@@ -34,3 +34,4 @@ use the editor.
 - All site copy lives in `src/lib/i18n.ts` as one typed dictionary per language (bg, en); components never hardcode user-facing text, so both languages stay in sync.
 - Pages live under the `/$lang` route segment (`/bg/...`, `/en/...`) and `/` redirects to the default language, so each language has its own crawlable URL and head() metadata.
 - Colors, fonts and gradients are tokens in `src/styles.css`; components use those tokens and button variants instead of raw color classes.
+- Course prices use numeric euro constants shared by the page and tests, so displayed amounts have one source of truth.

@@ -2,10 +2,13 @@ import { QueryClient } from "@tanstack/react-query";
 import { createRouter, rootRouteId } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 
-import { dictionaries, SERVICE_IDS } from "@/lib/i18n";
+import { CV_COURSE_PRICE_EUR, dictionaries, SERVICE_IDS } from "@/lib/i18n";
 import { routeTree } from "@/routeTree.gen";
 
 describe("Bilingual site (Bulgarian + English)", () => {
+  it("prices the CV course at 35 euros", () => {
+    expect(CV_COURSE_PRICE_EUR).toBe(35);
+  });
   it("offers every service in both Bulgarian and English", () => {
     for (const lang of ["bg", "en"] as const) {
       const ids = dictionaries[lang].services.items.map((s) => s.id).sort();
@@ -29,7 +32,7 @@ describe("Bilingual site (Bulgarian + English)", () => {
   it("serves every page in both languages", () => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     for (const lang of ["bg", "en"]) {
-      for (const page of ["", "/about", "/services", "/contact"]) {
+      for (const page of ["", "/about", "/services", "/courses", "/contact"]) {
         const matches = router.matchRoutes(`/${lang}${page}`);
         expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
       }

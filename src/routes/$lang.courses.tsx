@@ -1,0 +1,54 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { Check, Mail } from "lucide-react";
+
+import courseImage from "@/assets/cv-course.png.asset.json";
+import { Button } from "@/components/ui/button";
+import { asLang, CONTACT_EMAIL, CV_COURSE_PRICE_EUR, getDict, pageHead } from "@/lib/i18n";
+
+export const Route = createFileRoute("/$lang/courses")({
+  head: ({ params }) => pageHead(params.lang, "courses"),
+  component: CoursesPage,
+});
+
+function CoursesPage() {
+  const lang = asLang(Route.useParams().lang);
+  const c = getDict(lang).courses;
+
+  return (
+    <>
+      <section className="bg-hero">
+        <div className="container-site py-12 md:py-16">
+          <h1 className="text-4xl font-normal leading-tight text-foreground md:text-5xl">{c.title}</h1>
+        </div>
+      </section>
+      <section className="container-site py-12 md:py-16">
+        <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
+          <img src={courseImage.url} alt={c.imageAlt} width={1200} height={1200} className="aspect-square w-full rounded-lg object-contain" />
+          <div>
+            <p className="eyebrow text-primary">{c.format}</p>
+            <h2 className="mt-4 text-3xl font-normal leading-tight text-foreground md:text-4xl">{c.courseTitle}</h2>
+            <h3 className="mt-8 font-sans text-lg font-medium text-foreground">{c.included}</h3>
+            <ul className="mt-5 space-y-4">
+              {c.topics.map((topic) => (
+                <li key={topic} className="flex gap-3 text-muted-foreground">
+                  <Check className="mt-1 size-4 shrink-0 text-primary" aria-hidden="true" />
+                  <span>{topic}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 border-t border-border pt-6">
+              <p className="text-sm text-muted-foreground">{c.priceLabel}</p>
+              <p className="mt-2 font-display text-3xl text-primary">€{CV_COURSE_PRICE_EUR}</p>
+              <p className="mt-4 text-muted-foreground">{c.registration}</p>
+              <Button asChild variant="hero" size="lg" className="mt-5">
+                <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(c.emailSubject)}`}>
+                  <Mail aria-hidden="true" />{c.button}
+                </a>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
