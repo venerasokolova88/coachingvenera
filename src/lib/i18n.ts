@@ -143,7 +143,7 @@ export const CONTACT_EMAIL = "venerasokolova@gmail.com";
 
 /** Venera's Calendly booking page for the free discovery call. */
 export const CALENDLY_URL = "https://calendly.com/venerasokolova/discovery-call";
-export const CV_COURSE_PRICE_EUR = 35;
+export const CV_COURSE_PRICE_EUR = 40;
 
 const en: Dict = {
   langName: "English",
@@ -587,7 +587,7 @@ const bg: Dict = {
   },
   courses: {
     title: "Курсове",
-    courseTitle: "Основи на успешното CV",
+    courseTitle: "Създаване на CV за Senior специалисти",
     format: "Онлайн обучение",
     included: "В обучението ще научиш",
     topics: [
