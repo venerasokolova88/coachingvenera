@@ -1,12 +1,13 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, Mail } from "lucide-react";
 
-import courseImage from "@/assets/cv-course.png.asset.json";
+import courseImage from "@/assets/cv-course-editorial.jpg.asset.json";
+import { ShareButton } from "@/components/site/ShareButton";
 import { Button } from "@/components/ui/button";
-import { asLang, CONTACT_EMAIL, CV_COURSE_PRICE_EUR, getDict, pageHead } from "@/lib/i18n";
+import { asLang, CONTACT_EMAIL, CV_COURSE_PRICE_EUR, getDict, pageHead, pageUrl } from "@/lib/i18n";
 
 export const Route = createFileRoute("/$lang/courses")({
-  head: ({ params }) => pageHead(params.lang, "courses"),
+  head: ({ params }) => pageHead(params.lang, "courses", courseImage.url),
   component: CoursesPage,
 });
 
@@ -23,7 +24,7 @@ function CoursesPage() {
       </section>
       <section className="container-site py-12 md:py-16">
         <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
-          <img src={courseImage.url} alt={c.imageAlt} width={1200} height={1200} className="aspect-square w-full rounded-lg object-contain" />
+          <img src={courseImage.url} alt={c.imageAlt} width={1200} height={1200} loading="lazy" className="aspect-square w-full rounded-lg object-cover" />
           <div>
             <p className="eyebrow text-primary">{c.format}</p>
             <h2 className="mt-4 text-3xl font-normal leading-tight text-foreground md:text-4xl">{c.courseTitle}</h2>
@@ -40,11 +41,14 @@ function CoursesPage() {
               <p className="text-sm text-muted-foreground">{c.priceLabel}</p>
               <p className="mt-2 font-display text-3xl text-primary">€{CV_COURSE_PRICE_EUR}</p>
               <p className="mt-4 text-muted-foreground">{c.registration}</p>
-              <Button asChild variant="hero" size="lg" className="mt-5">
-                <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(c.emailSubject)}`}>
-                  <Mail aria-hidden="true" />{c.button}
-                </a>
-              </Button>
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <Button asChild variant="hero" size="lg">
+                  <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(c.emailSubject)}`}>
+                    <Mail aria-hidden="true" />{c.button}
+                  </a>
+                </Button>
+                <ShareButton lang={lang} url={pageUrl(lang, "courses")} title={c.courseTitle} />
+              </div>
             </div>
           </div>
         </div>

@@ -52,6 +52,7 @@ export type Dict = {
   langName: string;
   locale: string;
   brandTag: string;
+  siteName: string;
   nav: { home: string; about: string; services: string; courses: string; contact: string; book: string; menu: string };
   meta: { home: PageMeta; about: PageMeta; services: PageMeta; courses: PageMeta; contact: PageMeta };
   courses: {
@@ -135,6 +136,7 @@ export type Dict = {
     discovery: { title: string; text: string; button: string };
   };
   footer: { tagline: string; rights: string; explore: string; connect: string };
+  share: { button: string; copied: string };
 };
 
 /** Placeholder contact email — replace with Venera's real address. */
@@ -148,6 +150,7 @@ const en: Dict = {
   langName: "English",
   locale: "en_US",
   brandTag: "Career Consulting",
+  siteName: "Venera",
   nav: {
     home: "Home",
     about: "About",
@@ -202,7 +205,7 @@ const en: Dict = {
     registration: "Email me for dates and registration.",
     button: "Enquire by email",
     emailSubject: "Registration: Successful CV Fundamentals",
-    imageAlt: "Bulgarian course poster for the online workshop Successful CV Fundamentals, listing the workshop topics.",
+    imageAlt: "A printed CV beside an open laptop showing a CV checklist, with glasses, a pen, a notebook and a coffee on a sunlit desk.",
   },
   home: {
     eyebrow: "IT careers · Career strategy · Future of work",
@@ -541,12 +544,14 @@ const en: Dict = {
     explore: "Explore",
     connect: "Get in touch",
   },
+  share: { button: "Share this page", copied: "Link copied" },
 };
 
 const bg: Dict = {
   langName: "Български",
   locale: "bg_BG",
   brandTag: "Кариерно консултиране",
+  siteName: "Кариери с Венера",
   nav: {
     home: "Начало",
     about: "За мен",
@@ -601,7 +606,7 @@ const bg: Dict = {
     registration: "За записване и дати — пиши ми.",
     button: "Пиши ми за записване",
     emailSubject: "Записване: Основи на успешното CV",
-    imageAlt: "Плакат за онлайн обучението Основи на успешното CV с темите, включени в курса.",
+    imageAlt: "Разпечатано CV до отворен лаптоп с чеклист за автобиография, очила, химнал, тефтер и кафе на слънчева маса.",
   },
   home: {
     eyebrow: "IT кариери · Кариерна стратегия · Бъдещето на работата",
@@ -939,6 +944,7 @@ const bg: Dict = {
     explore: "Разгледай",
     connect: "Връзка",
   },
+  share: { button: "Сподели страницата", copied: "Линкът е копиран" },
 };
 
 export const dictionaries: Record<Lang, Dict> = { bg, en };
@@ -949,22 +955,57 @@ export function getDict(lang: string | undefined): Dict {
 
 type PageKey = keyof Dict["meta"];
 
+/** Public origin, used to build absolute URLs for social shares. */
+export const SITE_ORIGIN = "https://coachingvenera.lovable.app";
+
+const PAGE_PATHS: Record<PageKey, string> = {
+  home: "",
+  about: "about",
+  services: "services",
+  courses: "courses",
+  contact: "contact",
+};
+
+/** Absolute URL of a page in the given language. */
+export function pageUrl(langParam: string | undefined, page: PageKey) {
+  const lang = asLang(langParam);
+  const path = PAGE_PATHS[page];
+  return `${SITE_ORIGIN}/${lang}${path ? `/${path}` : ""}`;
+}
+
+type HeadMeta = { title?: string; name?: string; property?: string; content?: string };
+type HeadLink = { rel: string; href: string; hrefLang?: string };
+
 /** Builds head() metadata for a page in the given language. */
-export function pageHead(langParam: string | undefined, page: PageKey) {
+export function pageHead(langParam: string | undefined, page: PageKey, imageUrl?: string) {
   const lang = asLang(langParam);
   const d = dictionaries[lang];
   const m = d.meta[page];
-  return {
-    meta: [
-      { title: m.title },
-      { name: "description", content: m.description },
-      { property: "og:title", content: m.title },
-      { property: "og:description", content: m.description },
-      { property: "og:type", content: "website" },
-      { property: "og:locale", content: d.locale },
-      { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: m.title },
-      { name: "twitter:description", content: m.description },
-    ],
-  };
+  const url = pageUrl(lang, page);
+  const other: Lang = lang === "bg" ? "en" : "bg";
+  const meta: HeadMeta[] = [
+    { title: m.title },
+    { name: "description", content: m.description },
+    { property: "og:title", content: m.title },
+    { property: "og:description", content: m.description },
+    { property: "og:type", content: "website" },
+    { property: "og:locale", content: d.locale },
+    { property: "og:locale:alternate", content: dictionaries[other].locale },
+    { property: "og:site_name", content: d.siteName },
+    { property: "og:url", content: url },
+    { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:title", content: m.title },
+    { name: "twitter:description", content: m.description },
+  ];
+  if (imageUrl) {
+    const absolute = imageUrl.startsWith("http") ? imageUrl : `${SITE_ORIGIN}${imageUrl}`;
+    meta.push({ property: "og:image", content: absolute }, { name: "twitter:image", content: absolute });
+  }
+  const links: HeadLink[] = [
+    { rel: "canonical", href: url },
+    { rel: "alternate", hrefLang: "bg", href: pageUrl("bg", page) },
+    { rel: "alternate", hrefLang: "en", href: pageUrl("en", page) },
+    { rel: "alternate", hrefLang: "x-default", href: pageUrl(DEFAULT_LANG, page) },
+  ];
+  return { meta, links };
 }

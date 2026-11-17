@@ -6,7 +6,7 @@ import { CtaBand, SectionHeading } from "@/components/site/Section";
 import { asLang, getDict, pageHead } from "@/lib/i18n";
 
 export const Route = createFileRoute("/$lang/about")({
-  head: ({ params }) => pageHead(params.lang, "about"),
+  head: ({ params }) => pageHead(params.lang, "about", aboutImg.url),
   component: AboutPage,
 });
 
