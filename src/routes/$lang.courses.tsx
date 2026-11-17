@@ -23,9 +23,7 @@ function CoursesPage() {
         </div>
       </section>
       <section className="container-site py-12 md:py-16">
-        <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
-          <img src={courseImage.url} alt={c.imageAlt} width={1200} height={1200} loading="lazy" className="aspect-square w-full rounded-lg object-cover" />
-          <div>
+        <div className="max-w-2xl">
             <p className="eyebrow text-primary">{c.format}</p>
             <h2 className="mt-4 text-3xl font-normal leading-tight text-foreground md:text-4xl">{c.courseTitle}</h2>
             <h3 className="mt-8 font-sans text-lg font-medium text-foreground">{c.included}</h3>
@@ -50,7 +48,6 @@ function CoursesPage() {
                 <ShareButton lang={lang} url={pageUrl(lang, "courses")} title={c.courseTitle} />
               </div>
             </div>
-          </div>
         </div>
       </section>
     </>
