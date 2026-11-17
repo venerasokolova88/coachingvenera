@@ -6,8 +6,8 @@ import { CV_COURSE_PRICE_EUR, dictionaries, pageHead, pageUrl, SERVICE_IDS } fro
 import { routeTree } from "@/routeTree.gen";
 
 describe("Bilingual site (Bulgarian + English)", () => {
-  it("prices the CV course at 35 euros", () => {
-    expect(CV_COURSE_PRICE_EUR).toBe(35);
+  it("prices the CV course at 40 euros", () => {
+    expect(CV_COURSE_PRICE_EUR).toBe(40);
   });
 
   it("points each language version of a page at its own address", () => {

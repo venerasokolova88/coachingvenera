@@ -161,8 +161,8 @@ const en: Dict = {
   },
   meta: {
     courses: {
-      title: "Courses — Venera | Successful CV Fundamentals",
-      description: "Online CV workshop with Venera: ATS, structure, keywords and measurable achievements. €35. Contact Venera for dates and registration.",
+      title: "Courses — Venera | CV Creation for Senior Professionals",
+      description: "Online CV workshop with Venera: ATS, structure, keywords and measurable achievements. €40. Contact Venera for dates and registration.",
     },
     home: {
       title: "Venera — IT Career Consulting | Navigate AI with confidence",
@@ -187,7 +187,7 @@ const en: Dict = {
   },
   courses: {
     title: "Courses",
-    courseTitle: "Successful CV Fundamentals",
+    courseTitle: "CV Creation for Senior Professionals",
     format: "Online workshop",
     included: "What you'll learn",
     topics: [
@@ -203,7 +203,7 @@ const en: Dict = {
     priceLabel: "Course price",
     registration: "Email me for dates and registration.",
     button: "Enquire by email",
-    emailSubject: "Registration: Successful CV Fundamentals",
+    emailSubject: "Registration: CV Creation for Senior Professionals",
   },
   home: {
     eyebrow: "IT careers · Career strategy · Future of work",
@@ -561,8 +561,8 @@ const bg: Dict = {
   },
   meta: {
     courses: {
-      title: "Курсове — Кариери с Венера | Основи на успешното CV",
-      description: "Онлайн обучение за успешно CV: ATS, структура, ключови думи и измерими резултати. Цена: 35 евро. Пиши на Венера за дати и записване.",
+      title: "Курсове — Кариери с Венера | Създаване на CV за Senior специалисти",
+      description: "Онлайн обучение за успешно CV: ATS, структура, ключови думи и измерими резултати. Цена: 40 евро. Пиши на Венера за дати и записване.",
     },
     home: {
       title: "Венера — Кариерно консултиране в IT | Увереност в ерата на AI",
@@ -603,7 +603,7 @@ const bg: Dict = {
     priceLabel: "Цена на курса",
     registration: "За записване и дати — пиши ми.",
     button: "Пиши ми за записване",
-    emailSubject: "Записване: Основи на успешното CV",
+    emailSubject: "Записване: Създаване на CV за Senior специалисти",
   },
   home: {
     eyebrow: "IT кариери · Кариерна стратегия · Бъдещето на работата",
