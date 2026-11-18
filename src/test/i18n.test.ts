@@ -10,6 +10,30 @@ describe("Bilingual site (Bulgarian + English)", () => {
     expect(CV_COURSE_PRICE_EUR).toBe(40);
   });
 
+  it("shows each course detail on its own line in both languages", () => {
+    const expected = {
+      bg: [
+        "Времетраене - 90 минути (може и малко повече)",
+        "Групи до 5 човека",
+        "Онлайн събитие",
+        "Получавате презентация с примери за ползване",
+      ],
+      en: [
+        "Duration – 90 minutes (a little more is possible)",
+        "Groups of up to 5 people",
+        "Online event",
+        "You receive a presentation with examples to use",
+      ],
+    } as const;
+    for (const lang of ["bg", "en"] as const) {
+      const lines = (dictionaries[lang].courses.topics.at(-1) ?? "").split("\n");
+      for (const detail of expected[lang]) {
+        expect(lines).toContain(detail);
+      }
+      expect(dictionaries[lang].courses.imageAlt.length).toBeGreaterThan(10);
+    }
+  });
+
   it("points each language version of a page at its own address", () => {
     const head = pageHead("bg", "courses");
     expect(head.links?.find((l) => l.rel === "canonical")?.href).toBe(
