@@ -30,7 +30,6 @@ describe("Bilingual site (Bulgarian + English)", () => {
       for (const detail of expected[lang]) {
         expect(lines).toContain(detail);
       }
-      expect(dictionaries[lang].courses.imageAlt.length).toBeGreaterThan(10);
     }
   });
 

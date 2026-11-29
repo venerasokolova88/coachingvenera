@@ -55,7 +55,7 @@ function ServicesPage() {
         </div>
       </section>
 
-      <CtaBand lang={lang} />
+      <CtaBand lang={lang} showPhoto={false} />
     </>
   );
 }

@@ -41,19 +41,21 @@ export function SectionHeading({
   );
 }
 
-export function CtaBand({ lang }: { lang: Lang }) {
+export function CtaBand({ lang, showPhoto = true }: { lang: Lang; showPhoto?: boolean }) {
   const d = getDict(lang).home.cta;
   return (
     <section className="container-site py-20 md:py-28">
       <div className="relative overflow-hidden rounded-[2rem] bg-ink text-ink-foreground">
-        <img
-          src={stairs}
-          alt=""
-          loading="lazy"
-          width={1600}
-          height={912}
-          className="absolute inset-0 h-full w-full object-cover opacity-45"
-        />
+        {showPhoto && (
+          <img
+            src={stairs}
+            alt=""
+            loading="lazy"
+            width={1600}
+            height={912}
+            className="absolute inset-0 h-full w-full object-cover opacity-45"
+          />
+        )}
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/30" />
         <div className="relative grid gap-8 p-8 md:p-16 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <div>

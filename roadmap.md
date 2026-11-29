@@ -6,3 +6,5 @@
 - [x] Make the Courses page shareable: social preview image, canonical/hreflang URLs, share button.
 - [x] Put each course detail (duration, group size, format, presentation) on its own line.
 - [x] Generate a new picture for the Courses page and place it on the page.
+- [x] Remove the picture from the Courses page.
+- [x] Remove the picture from the Services page.
