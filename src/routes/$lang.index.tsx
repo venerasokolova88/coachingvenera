@@ -319,19 +319,19 @@ function HomePage() {
       <section className="bg-secondary/60 py-14 sm:py-20 md:py-28">
         <div className="container-site">
           <SectionHeading eyebrow={h.reviews.eyebrow} title={h.reviews.title} lead={h.reviews.lead} align="center" />
-          <div className="mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-5">
+          <div className="mt-10 grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-5">
             {h.reviews.items.map((r) => (
               <figure
                 key={r.name}
-                className="flex flex-col rounded-[1.75rem] border border-border bg-card p-6 shadow-soft transition-transform hover:-translate-y-1 sm:p-8"
+                className="flex w-full min-w-0 flex-col rounded-[1.75rem] border border-border bg-card p-6 shadow-soft transition-transform hover:-translate-y-1 sm:p-8"
               >
                 <div className="flex items-center gap-1" aria-label="5.0">
                   {Array.from({ length: 5 }).map((_, i) => (
                     <Star key={i} className="size-4 fill-accent text-accent" />
                   ))}
                 </div>
-                <blockquote className="mt-5 flex-1 leading-relaxed text-card-foreground">{r.text}</blockquote>
-                <figcaption className="mt-7 flex flex-wrap items-center gap-3 border-t border-border pt-6 sm:gap-4">
+                <blockquote className="mt-5 min-w-0 break-words leading-relaxed text-card-foreground">{r.text}</blockquote>
+                <figcaption className="mt-7 flex w-full min-w-0 flex-wrap items-center gap-3 border-t border-border pt-6 sm:gap-4">
                   <img
                     src={reviewAvatars[r.avatarKey]}
                     alt={r.name}
@@ -340,11 +340,11 @@ function HomePage() {
                     height={128}
                     className="size-12 rounded-full object-cover"
                   />
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <p className="font-medium text-card-foreground">{r.name}</p>
                     <p className="truncate text-sm text-muted-foreground">{r.role}</p>
                   </div>
-                  <span className="ml-auto shrink-0 rounded-full bg-accent-soft px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.12em] text-foreground">
+                  <span className="ml-auto max-w-full shrink-0 rounded-full bg-accent-soft px-2.5 py-1 text-right font-mono text-[0.6rem] uppercase tracking-[0.12em] text-foreground">
                     {r.service}
                   </span>
                 </figcaption>
