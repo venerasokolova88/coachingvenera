@@ -953,7 +953,7 @@ export function getDict(lang: string | undefined): Dict {
 type PageKey = keyof Dict["meta"];
 
 /** Public origin, used to build absolute URLs for social shares. */
-export const SITE_ORIGIN = "https://coachingvenera.lovable.app";
+export const SITE_ORIGIN = "https://coachingvenera.com";
 
 const PAGE_PATHS: Record<PageKey, string> = {
   home: "",

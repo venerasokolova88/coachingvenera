@@ -1,12 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Compass, Sparkles, Wrench } from "lucide-react";
 
-import aboutImg from "@/assets/about-editorial.jpg.asset.json";
+import aboutImg from "@/assets/venera-consultation.png";
 import { CtaBand, SectionHeading } from "@/components/site/Section";
 import { asLang, getDict, pageHead } from "@/lib/i18n";
 
 export const Route = createFileRoute("/$lang/about")({
-  head: ({ params }) => pageHead(params.lang, "about", aboutImg.url),
+  head: ({ params }) => pageHead(params.lang, "about", aboutImg),
   component: AboutPage,
 });
 
@@ -36,7 +36,7 @@ function AboutPage() {
           </div>
           <div className="relative animate-fade-up [animation-delay:150ms]">
             <img
-              src={aboutImg.url}
+              src={aboutImg}
               alt={
                 lang === "bg"
                   ? "Маса за кариерна консултация с отворен бележник, разпечатани автобиографии и две кафе"

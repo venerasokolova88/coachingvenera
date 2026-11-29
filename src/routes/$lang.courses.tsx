@@ -1,13 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, Mail } from "lucide-react";
 
-import courseImage from "@/assets/cv-course-editorial.jpg.asset.json";
 import { ShareButton } from "@/components/site/ShareButton";
 import { Button } from "@/components/ui/button";
 import { asLang, CONTACT_EMAIL, CV_COURSE_PRICE_EUR, getDict, pageHead, pageUrl } from "@/lib/i18n";
 
 export const Route = createFileRoute("/$lang/courses")({
-  head: ({ params }) => pageHead(params.lang, "courses", courseImage.url),
+  head: ({ params }) => pageHead(params.lang, "courses"),
   component: CoursesPage,
 });
 

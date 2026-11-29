@@ -3,10 +3,10 @@ import { ArrowRight, ArrowUpRight, Check, Star } from "lucide-react";
 
 import aboutImg from "@/assets/about-conversation.jpg";
 import heroImg from "@/assets/hero-workspace.jpg";
-import reviewDimitar from "@/assets/review-dimitar-dimitrov.png.asset.json";
-import reviewGeorgi from "@/assets/review-georgi-vidinski.png.asset.json";
-import reviewKyazim from "@/assets/review-kyazim-aliev.png.asset.json";
-import reviewSilvia from "@/assets/review-silvia-yudakova.png.asset.json";
+import reviewDimitar from "@/assets/dimitar-dimitrov.png";
+import reviewGeorgi from "@/assets/georgi-vidinski.png";
+import reviewKyazim from "@/assets/kyazim-aliev.png";
+import reviewSilvia from "@/assets/silvia-yudakova.png";
 import { CtaBand, SectionHeading } from "@/components/site/Section";
 import { serviceIcons } from "@/components/site/service-icons";
 import { Button } from "@/components/ui/button";
@@ -19,10 +19,10 @@ export const Route = createFileRoute("/$lang/")({
 });
 
 const reviewAvatars: Record<string, string> = {
-  kyazim: reviewKyazim.url,
-  silvia: reviewSilvia.url,
-  dimitar: reviewDimitar.url,
-  georgi: reviewGeorgi.url,
+  kyazim: reviewKyazim,
+  silvia: reviewSilvia,
+  dimitar: reviewDimitar,
+  georgi: reviewGeorgi,
 };
 
 function HomePage() {

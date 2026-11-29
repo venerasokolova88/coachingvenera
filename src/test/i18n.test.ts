@@ -36,23 +36,23 @@ describe("Bilingual site (Bulgarian + English)", () => {
   it("points each language version of a page at its own address", () => {
     const head = pageHead("bg", "courses");
     expect(head.links?.find((l) => l.rel === "canonical")?.href).toBe(
-      "https://coachingvenera.lovable.app/bg/courses",
+      "https://coachingvenera.com/bg/courses",
     );
     expect(head.links?.find((l) => l.hrefLang === "en")?.href).toBe(
-      "https://coachingvenera.lovable.app/en/courses",
+      "https://coachingvenera.com/en/courses",
     );
     expect(head.links?.find((l) => l.hrefLang === "x-default")?.href).toBe(
-      "https://coachingvenera.lovable.app/bg/courses",
+      "https://coachingvenera.com/bg/courses",
     );
-    expect(pageUrl("en", "courses")).toBe("https://coachingvenera.lovable.app/en/courses");
-    expect(pageUrl("bg", "home")).toBe("https://coachingvenera.lovable.app/bg");
+    expect(pageUrl("en", "courses")).toBe("https://coachingvenera.com/en/courses");
+    expect(pageUrl("bg", "home")).toBe("https://coachingvenera.com/bg");
   });
 
   it("shows a preview picture when the courses page is shared", () => {
     for (const lang of ["bg", "en"] as const) {
-      const meta = pageHead(lang, "courses", "/__l5e/assets-v1/abc/share-cv-course.jpg").meta ?? [];
+      const meta = pageHead(lang, "courses", "/images/share-cv-course.jpg").meta ?? [];
       const image = meta.find((m) => m.property === "og:image")?.content;
-      expect(image).toBe("https://coachingvenera.lovable.app/__l5e/assets-v1/abc/share-cv-course.jpg");
+      expect(image).toBe("https://coachingvenera.com/images/share-cv-course.jpg");
       expect(meta.find((m) => m.name === "twitter:image")?.content).toBe(image);
     }
   });

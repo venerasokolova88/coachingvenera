@@ -4,7 +4,7 @@ I want to make a modern site for my Career Consulting practice where IT professi
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://coachingvenera.lovable.app
+**Live app**: https://coachingvenera.com
 
 ## Build with Lovable
 
