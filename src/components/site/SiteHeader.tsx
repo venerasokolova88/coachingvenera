@@ -28,7 +28,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-md">
-      <div className="container-site flex h-16 items-center justify-between gap-6 md:h-20">
+      <div className="container-site flex h-16 items-center justify-between gap-3 sm:gap-6 md:h-20">
         <Logo lang={lang} />
 
         <nav className="hidden items-center gap-5 xl:gap-8 lg:flex">
@@ -55,11 +55,11 @@ export function SiteHeader({ lang }: { lang: Lang }) {
           </Button>
         </div>
 
-        <div className="flex items-center gap-3 lg:hidden">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3 lg:hidden">
           <LanguageSwitcher lang={lang} />
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
-              <Button variant="heroOutline" size="icon" aria-label={d.nav.menu}>
+              <Button variant="heroOutline" size="icon" className="size-11" aria-label={d.nav.menu}>
                 <Menu />
               </Button>
             </SheetTrigger>

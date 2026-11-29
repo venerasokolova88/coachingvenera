@@ -22,7 +22,7 @@ export function LanguageSwitcher({ lang, inverted = false }: { lang: Lang; inver
             hrefLang={l}
             aria-current={active ? "true" : undefined}
             className={cn(
-              "rounded-full px-2.5 py-1 transition-colors",
+              "grid min-h-10 min-w-10 place-items-center rounded-full px-2.5 py-1 transition-colors",
               active
                 ? inverted
                   ? "bg-ink-foreground text-ink"

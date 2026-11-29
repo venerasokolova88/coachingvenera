@@ -36,32 +36,32 @@ function HomePage() {
       {/* Hero */}
       <section className="relative overflow-hidden bg-hero">
         <div className="grid-lines pointer-events-none absolute inset-0" />
-        <div className="container-site relative grid items-center gap-14 py-14 md:py-20 lg:grid-cols-[1.12fr_0.88fr] lg:py-24">
+        <div className="container-site relative grid items-center gap-9 py-10 sm:gap-12 sm:py-14 md:py-20 lg:grid-cols-[1.12fr_0.88fr] lg:gap-14 lg:py-24">
           <div className="animate-fade-up">
-            <p className="eyebrow flex items-center gap-2.5 text-primary">
+            <p className="eyebrow flex items-center gap-2 text-[0.64rem] tracking-[0.12em] text-primary sm:gap-2.5 sm:text-[0.72rem] sm:tracking-[0.16em]">
               <span className="size-1.5 rounded-full bg-accent animate-blink" />
               {h.eyebrow}
             </p>
-            <h1 className="mt-7 text-[2.4rem] font-normal leading-[1.08] text-foreground md:text-5xl lg:text-[3.5rem]">
+            <h1 className="mt-5 text-[2rem] font-normal leading-[1.08] text-foreground sm:mt-7 sm:text-[2.4rem] md:text-5xl lg:text-[3.5rem]">
               {h.titleA} <span className="text-highlight text-primary">{h.titleHighlight}</span> {h.titleB}
             </h1>
-            <p className="mt-7 max-w-xl border-l-2 border-accent pl-5 text-lg leading-relaxed text-muted-foreground">
+            <p className="mt-5 max-w-xl border-l-2 border-accent pl-4 text-base leading-relaxed text-muted-foreground sm:mt-7 sm:pl-5 sm:text-lg">
               {h.lead}
             </p>
-            <div className="mt-9 flex flex-wrap gap-3">
-              <Button asChild variant="hero" size="xl">
+            <div className="mt-6 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap">
+              <Button asChild variant="hero" size="xl" className="w-full whitespace-normal text-center sm:w-auto">
                 <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
                   {h.ctaPrimary}
                   <ArrowRight />
                 </a>
               </Button>
-              <Button asChild variant="heroOutline" size="xl">
+              <Button asChild variant="heroOutline" size="xl" className="w-full whitespace-normal text-center sm:w-auto">
                 <Link to="/$lang/services" params={{ lang }}>
                   {h.ctaSecondary}
                 </Link>
               </Button>
             </div>
-            <dl className="mt-12 grid max-w-xl grid-cols-1 gap-6 border-t border-border pt-8 sm:grid-cols-3">
+            <dl className="mt-8 grid max-w-xl grid-cols-2 gap-x-5 gap-y-4 border-t border-border pt-6 sm:mt-12 sm:grid-cols-3 sm:gap-6 sm:pt-8">
               {h.stats.map((s) => (
                 <div key={s.label}>
                   <dt className="font-display text-lg text-foreground">{s.value}</dt>
@@ -71,7 +71,7 @@ function HomePage() {
             </dl>
           </div>
 
-          <div className="relative mx-auto w-full max-w-md animate-fade-up [animation-delay:150ms] lg:max-w-none">
+          <div className="relative mx-auto w-full max-w-[19rem] animate-fade-up [animation-delay:150ms] sm:max-w-md lg:max-w-none">
             <div className="absolute -right-4 -top-4 hidden size-28 rounded-2xl border border-primary/30 md:block" />
             <div className="absolute -bottom-5 -left-5 hidden size-24 rounded-full bg-accent-soft md:block" />
             <div className="relative overflow-hidden rounded-t-[999px] rounded-b-[2rem] shadow-lift">
@@ -92,7 +92,7 @@ function HomePage() {
       </section>
 
       {/* Sound familiar */}
-      <section className="container-site py-20 md:py-28">
+      <section className="container-site py-14 sm:py-20 md:py-28">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeading eyebrow={h.familiar.eyebrow} title={h.familiar.title} />
@@ -116,10 +116,10 @@ function HomePage() {
       </section>
 
       {/* Three paths */}
-      <section className="bg-secondary/60 py-20 md:py-28">
+      <section className="bg-secondary/60 py-14 sm:py-20 md:py-28">
         <div className="container-site">
           <SectionHeading eyebrow={h.paths.eyebrow} title={h.paths.title} lead={h.paths.lead} />
-          <div className="mt-14 grid gap-5 lg:grid-cols-3">
+            <div className="mt-10 grid gap-4 sm:mt-14 sm:gap-5 lg:grid-cols-3">
             {h.paths.items.map((p, i) => {
               const Icon = serviceIcons[p.serviceId];
               const featured = i === 1;
@@ -127,7 +127,7 @@ function HomePage() {
                 <article
                   key={p.title}
                   className={cn(
-                    "group flex flex-col rounded-[1.75rem] p-8 transition-all hover:-translate-y-1",
+                    "group flex flex-col rounded-[1.75rem] p-6 transition-all hover:-translate-y-1 sm:p-8",
                     featured
                       ? "bg-primary text-primary-foreground shadow-lift"
                       : "border border-border bg-card text-card-foreground shadow-soft",
@@ -188,7 +188,7 @@ function HomePage() {
       </section>
 
       {/* AI section */}
-      <section className="relative overflow-hidden bg-ink-glow py-20 text-ink-foreground md:py-28">
+      <section className="relative overflow-hidden bg-ink-glow py-14 text-ink-foreground sm:py-20 md:py-28">
         <div className="container-site grid gap-14 lg:grid-cols-2 lg:items-center">
           <div>
             <SectionHeading inverted eyebrow={h.ai.eyebrow} title={h.ai.title} lead={h.ai.lead} />
@@ -209,11 +209,11 @@ function HomePage() {
               </p>
             </div>
           </div>
-          <ol className="space-y-4">
+          <ol className="space-y-3 sm:space-y-4">
             {h.ai.items.map((item, i) => (
               <li
                 key={item.title}
-                className="rounded-3xl border border-ink-border p-7 transition-colors hover:border-accent/60"
+                className="rounded-3xl border border-ink-border p-6 transition-colors hover:border-accent/60 sm:p-7"
               >
                 <span className="font-mono text-xs text-accent">// 0{i + 1}</span>
                 <h3 className="mt-3 text-xl font-normal text-ink-foreground">{item.title}</h3>
@@ -225,11 +225,11 @@ function HomePage() {
       </section>
 
       {/* Services teaser */}
-      <section className="container-site py-20 md:py-28">
+      <section className="container-site py-14 sm:py-20 md:py-28">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <SectionHeading eyebrow={h.services.eyebrow} title={h.services.title} lead={h.services.lead} />
         </div>
-        <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
           {tools.map((s) => {
             const Icon = serviceIcons[s.id];
             return (
@@ -265,8 +265,8 @@ function HomePage() {
       </section>
 
       {/* About teaser */}
-      <section className="bg-secondary/60 py-20 md:py-28">
-        <div className="container-site grid items-center gap-14 lg:grid-cols-2">
+      <section className="bg-secondary/60 py-14 sm:py-20 md:py-28">
+        <div className="container-site grid items-center gap-8 sm:gap-14 lg:grid-cols-2">
           <div className="relative">
             <img
               src={aboutImg}
@@ -294,9 +294,9 @@ function HomePage() {
       </section>
 
       {/* Process */}
-      <section className="container-site py-20 md:py-28">
+      <section className="container-site py-14 sm:py-20 md:py-28">
         <SectionHeading eyebrow={h.process.eyebrow} title={h.process.title} align="center" />
-        <ol className="relative mt-16 grid gap-10 md:grid-cols-3 md:gap-8">
+        <ol className="relative mt-10 grid gap-8 sm:mt-16 md:grid-cols-3 md:gap-8">
           <div className="absolute left-0 right-0 top-6 hidden h-px bg-border md:block" />
           {h.process.steps.map((s, i) => (
             <li key={s.title} className="relative">
@@ -316,14 +316,14 @@ function HomePage() {
       </section>
 
       {/* Client reviews */}
-      <section className="bg-secondary/60 py-20 md:py-28">
+      <section className="bg-secondary/60 py-14 sm:py-20 md:py-28">
         <div className="container-site">
           <SectionHeading eyebrow={h.reviews.eyebrow} title={h.reviews.title} lead={h.reviews.lead} align="center" />
-          <div className="mt-14 grid gap-5 md:grid-cols-2">
+          <div className="mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-5">
             {h.reviews.items.map((r) => (
               <figure
                 key={r.name}
-                className="flex flex-col rounded-[1.75rem] border border-border bg-card p-8 shadow-soft transition-transform hover:-translate-y-1"
+                className="flex flex-col rounded-[1.75rem] border border-border bg-card p-6 shadow-soft transition-transform hover:-translate-y-1 sm:p-8"
               >
                 <div className="flex items-center gap-1" aria-label="5.0">
                   {Array.from({ length: 5 }).map((_, i) => (
@@ -331,7 +331,7 @@ function HomePage() {
                   ))}
                 </div>
                 <blockquote className="mt-5 flex-1 leading-relaxed text-card-foreground">{r.text}</blockquote>
-                <figcaption className="mt-7 flex items-center gap-4 border-t border-border pt-6">
+                <figcaption className="mt-7 flex flex-wrap items-center gap-3 border-t border-border pt-6 sm:gap-4">
                   <img
                     src={reviewAvatars[r.avatarKey]}
                     alt={r.name}

@@ -11,7 +11,7 @@ export function SiteFooter({ lang }: { lang: Lang }) {
 
   return (
     <footer className="bg-ink text-ink-foreground">
-      <div className="container-site grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="container-site grid gap-8 py-12 sm:gap-12 sm:py-16 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="max-w-sm">
           <Logo lang={lang} inverted />
           <p className="mt-6 text-sm leading-relaxed text-ink-muted">{d.footer.tagline}</p>

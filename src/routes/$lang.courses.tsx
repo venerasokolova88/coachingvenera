@@ -18,13 +18,13 @@ function CoursesPage() {
     <>
       <section className="bg-hero">
         <div className="container-site py-12 md:py-16">
-          <h1 className="text-4xl font-normal leading-tight text-foreground md:text-5xl">{c.title}</h1>
+          <h1 className="text-3xl font-normal leading-tight text-foreground sm:text-4xl md:text-5xl">{c.title}</h1>
         </div>
       </section>
       <section className="container-site py-12 md:py-16">
         <div className="max-w-2xl">
             <p className="eyebrow text-primary">{c.format}</p>
-            <h2 className="mt-4 text-3xl font-normal leading-tight text-foreground md:text-4xl">{c.courseTitle}</h2>
+            <h2 className="mt-4 text-2xl font-normal leading-tight text-foreground sm:text-3xl md:text-4xl">{c.courseTitle}</h2>
             <h3 className="mt-8 font-sans text-lg font-medium text-foreground">{c.included}</h3>
             <ul className="mt-5 space-y-4">
               {c.topics.map((topic) => (
@@ -38,8 +38,8 @@ function CoursesPage() {
               <p className="text-sm text-muted-foreground">{c.priceLabel}</p>
               <p className="mt-2 font-display text-3xl text-primary">€{CV_COURSE_PRICE_EUR}</p>
               <p className="mt-4 text-muted-foreground">{c.registration}</p>
-              <div className="mt-5 flex flex-wrap items-center gap-3">
-                <Button asChild variant="hero" size="lg">
+              <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                <Button asChild variant="hero" size="lg" className="w-full whitespace-normal text-center sm:w-auto">
                   <a href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(c.emailSubject)}`}>
                     <Mail aria-hidden="true" />{c.button}
                   </a>

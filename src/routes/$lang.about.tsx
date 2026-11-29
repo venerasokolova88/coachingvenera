@@ -20,10 +20,10 @@ function AboutPage() {
     <>
       <section className="relative overflow-hidden bg-hero">
         <div className="grid-lines pointer-events-none absolute inset-0" />
-        <div className="container-site relative grid items-center gap-14 py-16 md:py-24 lg:grid-cols-[1.05fr_0.95fr]">
+        <div className="container-site relative grid items-center gap-9 py-12 sm:gap-12 sm:py-16 md:py-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
           <div className="animate-fade-up">
             <p className="eyebrow text-primary">{a.eyebrow}</p>
-            <h1 className="mt-6 text-4xl font-normal leading-[1.08] text-foreground md:text-[3.2rem]">
+            <h1 className="mt-6 text-3xl font-normal leading-[1.08] text-foreground sm:text-4xl md:text-[3.2rem]">
               {a.greeting}
             </h1>
             <div className="mt-8 space-y-5 text-lg leading-relaxed text-muted-foreground">
@@ -50,7 +50,7 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="container-site py-20 md:py-24">
+      <section className="container-site py-14 sm:py-20 md:py-24">
         <p className="eyebrow text-primary">{a.countriesTitle}</p>
         <ul className="mt-6 flex flex-wrap gap-3">
           {a.countries.map((c) => (
@@ -64,14 +64,14 @@ function AboutPage() {
         </ul>
       </section>
 
-      <section className="bg-secondary/60 py-20 md:py-24">
+      <section className="bg-secondary/60 py-14 sm:py-20 md:py-24">
         <div className="container-site">
           <SectionHeading eyebrow="—" title={a.valuesTitle} />
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:mt-12 sm:gap-5 md:grid-cols-3">
             {a.values.map((v, i) => {
               const Icon = valueIcons[i] ?? Sparkles;
               return (
-                <div key={v.title} className="rounded-3xl border border-border bg-card p-8 shadow-soft">
+                <div key={v.title} className="rounded-3xl border border-border bg-card p-6 shadow-soft sm:p-8">
                   <span className="grid size-11 place-items-center rounded-full bg-primary-soft text-primary">
                     <Icon className="size-5" />
                   </span>
@@ -84,7 +84,7 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="bg-ink-glow py-20 text-ink-foreground md:py-28">
+      <section className="bg-ink-glow py-14 text-ink-foreground sm:py-20 md:py-28">
         <div className="container-site max-w-4xl">
           <span className="font-mono text-xs text-accent">// recruiter.perspective</span>
           <h2 className="mt-5 text-3xl font-normal leading-[1.12] text-ink-foreground md:text-[2.6rem]">

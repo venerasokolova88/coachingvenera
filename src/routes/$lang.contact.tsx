@@ -17,15 +17,15 @@ function ContactPage() {
   return (
     <section className="relative overflow-hidden bg-hero">
       <div className="grid-lines pointer-events-none absolute inset-0" />
-      <div className="container-site relative py-16 md:py-24">
+      <div className="container-site relative py-12 sm:py-16 md:py-24">
         <div className="max-w-2xl">
           <p className="eyebrow text-primary">{c.eyebrow}</p>
-          <h1 className="mt-6 text-4xl font-normal leading-[1.08] text-foreground md:text-[3.2rem]">{c.title}</h1>
-          <p className="mt-6 text-lg leading-relaxed text-muted-foreground">{c.lead}</p>
+          <h1 className="mt-6 text-3xl font-normal leading-[1.08] text-foreground sm:text-4xl md:text-[3.2rem]">{c.title}</h1>
+          <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:mt-6 sm:text-lg">{c.lead}</p>
         </div>
 
-        <div className="mt-12">
-          <div className="rounded-3xl bg-primary p-7 text-primary-foreground shadow-lift md:p-9">
+        <div className="mt-8 sm:mt-12">
+          <div className="rounded-3xl bg-primary p-6 text-primary-foreground shadow-lift sm:p-7 md:p-9">
             <div className="flex items-center gap-3">
               <span className="grid size-10 place-items-center rounded-full bg-accent text-accent-foreground">
                 <CalendarCheck className="size-5" />
@@ -33,7 +33,7 @@ function ContactPage() {
               <h2 className="text-lg font-normal">{c.discovery.title}</h2>
             </div>
             <p className="mt-4 leading-relaxed text-primary-foreground/80">{c.discovery.text}</p>
-            <Button asChild variant="signal" size="lg" className="mt-6 rounded-full">
+            <Button asChild variant="signal" size="lg" className="mt-6 w-full whitespace-normal rounded-full text-center sm:w-auto">
               <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
                 {c.discovery.button}
               </a>

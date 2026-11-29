@@ -44,7 +44,7 @@ export function SectionHeading({
 export function CtaBand({ lang, showPhoto = true }: { lang: Lang; showPhoto?: boolean }) {
   const d = getDict(lang).home.cta;
   return (
-    <section className="container-site py-20 md:py-28">
+    <section className="container-site py-14 sm:py-20 md:py-28">
       <div className="relative overflow-hidden rounded-[2rem] bg-ink text-ink-foreground">
         {showPhoto && (
           <img
@@ -57,13 +57,13 @@ export function CtaBand({ lang, showPhoto = true }: { lang: Lang; showPhoto?: bo
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/30" />
-        <div className="relative grid gap-8 p-8 md:p-16 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+        <div className="relative grid gap-7 p-6 sm:gap-8 sm:p-8 md:p-16 lg:grid-cols-[1.4fr_1fr] lg:items-end">
           <div>
             <h2 className="text-3xl font-normal leading-[1.12] text-ink-foreground md:text-[2.6rem]">{d.title}</h2>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-muted">{d.text}</p>
           </div>
           <div className="lg:justify-self-end">
-            <Button asChild variant="signal" size="xl">
+            <Button asChild variant="signal" size="xl" className="w-full whitespace-normal text-center sm:w-auto">
               <a href={CALENDLY_URL} target="_blank" rel="noopener noreferrer">
                 {d.button}
                 <ArrowRight />

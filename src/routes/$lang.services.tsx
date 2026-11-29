@@ -23,28 +23,28 @@ function ServicesPage() {
     <>
       <section className="relative overflow-hidden bg-hero">
         <div className="grid-lines pointer-events-none absolute inset-0" />
-        <div className="container-site relative py-16 md:py-24">
+        <div className="container-site relative py-12 sm:py-16 md:py-24">
           <p className="eyebrow text-primary">{s.eyebrow}</p>
-          <h1 className="mt-6 max-w-3xl text-4xl font-normal leading-[1.08] text-foreground md:text-[3.2rem]">
+          <h1 className="mt-6 max-w-3xl text-3xl font-normal leading-[1.08] text-foreground sm:text-4xl md:text-[3.2rem]">
             {s.title}
           </h1>
-          <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground">{s.lead}</p>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground sm:mt-6 sm:text-lg">{s.lead}</p>
         </div>
       </section>
 
-      <section className="container-site py-16 md:py-20">
+      <section className="container-site py-12 sm:py-16 md:py-20">
         <GroupHeader title={s.pathsTitle} lead={s.pathsLead} />
-        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+        <div className="mt-8 grid gap-4 sm:mt-10 sm:gap-5 lg:grid-cols-3">
           {paths.map((item, i) => (
             <ServiceCard key={item.id} item={item} lang={lang} featured={i === 1} />
           ))}
         </div>
       </section>
 
-      <section className="bg-secondary/60 py-16 md:py-20">
+      <section className="bg-secondary/60 py-12 sm:py-16 md:py-20">
         <div className="container-site">
           <GroupHeader title={s.toolsTitle} lead={s.toolsLead} />
-          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-4 sm:mt-10 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
             {tools.map((item) => (
               <ServiceCard key={item.id} item={item} lang={lang} />
             ))}
@@ -76,7 +76,7 @@ function ServiceCard({ item, lang, featured = false }: { item: Service; lang: La
     <article
       id={item.id}
       className={cn(
-        "flex scroll-mt-28 flex-col rounded-[1.75rem] p-7 md:p-8",
+        "flex scroll-mt-28 flex-col rounded-[1.75rem] p-6 sm:p-7 md:p-8",
         featured
           ? "bg-primary text-primary-foreground shadow-lift"
           : "border border-border bg-card text-card-foreground shadow-soft",
