@@ -65,6 +65,7 @@ export type Dict = {
     registration: string;
     button: string;
     emailSubject: string;
+    imageAlt: string;
   };
   home: {
     eyebrow: string;
@@ -204,6 +205,7 @@ const en: Dict = {
     registration: "Email me for dates and registration.",
     button: "Enquire by email",
     emailSubject: "Registration: CV Creation for Senior Professionals",
+    imageAlt: "A laptop and printed CVs on a bright desk with a blue notebook and coffee.",
   },
   home: {
     eyebrow: "IT careers · Career strategy · Future of work",
@@ -604,6 +606,7 @@ const bg: Dict = {
     registration: "За записване и дати — пиши ми.",
     button: "Пиши ми за записване",
     emailSubject: "Записване: Създаване на CV за Senior специалисти",
+    imageAlt: "Лаптоп и разпечатани автобиографии върху светло бюро със син бележник и кафе.",
   },
   home: {
     eyebrow: "IT кариери · Кариерна стратегия · Бъдещето на работата",

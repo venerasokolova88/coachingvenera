@@ -8,3 +8,4 @@
 - [x] Generate a new picture for the Courses page and place it on the page.
 - [x] Remove the picture from the Courses page.
 - [x] Restore the original Services page picture; keep the Courses page without a picture.
+- [x] Generate and add a new senior CV course photo.
