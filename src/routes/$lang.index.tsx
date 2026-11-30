@@ -92,8 +92,8 @@ function HomePage() {
       </section>
 
       {/* Sound familiar */}
-      <section className="container-site py-14 sm:py-20 md:py-28">
-        <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
+      <section className="bg-reflection py-14 sm:py-20 md:py-28">
+        <div className="container-site grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="lg:sticky lg:top-28 lg:self-start">
             <SectionHeading eyebrow={h.familiar.eyebrow} title={h.familiar.title} />
             <p className="mt-8 max-w-md text-lg leading-relaxed text-foreground">{h.familiar.closing}</p>

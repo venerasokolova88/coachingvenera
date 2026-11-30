@@ -113,6 +113,9 @@
   --gradient-ink:
     radial-gradient(50% 60% at 90% 0%, color-mix(in oklab, var(--primary) 55%, transparent), transparent 70%),
     radial-gradient(40% 50% at 0% 100%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 70%);
+  --gradient-reflection:
+    repeating-linear-gradient(125deg, transparent 0 95px, color-mix(in oklab, var(--primary) 7%, transparent) 95px 96px, transparent 96px 192px),
+    linear-gradient(125deg, color-mix(in oklab, var(--primary-soft) 65%, transparent), color-mix(in oklab, var(--card) 35%, transparent) 48%, color-mix(in oklab, var(--accent-soft) 55%, transparent));
   --shadow-soft-value: 0 1px 2px color-mix(in oklab, var(--ink) 6%, transparent),
     0 12px 32px -16px color-mix(in oklab, var(--ink) 22%, transparent);
   --shadow-lift-value: 0 2px 4px color-mix(in oklab, var(--ink) 6%, transparent),
@@ -172,6 +175,10 @@
 
 @utility bg-hero {
   background-image: var(--gradient-hero);
+}
+
+@utility bg-reflection {
+  background-image: var(--gradient-reflection);
 }
 
 @utility bg-ink-glow {
