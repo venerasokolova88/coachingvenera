@@ -205,7 +205,7 @@ const en: Dict = {
     registration: "Email me for dates and registration.",
     button: "Enquire by email",
     emailSubject: "Registration: CV Creation for Senior Professionals",
-    imageAlt: "Close-up of hands reviewing a printed CV with a blue pen at a sunlit desk.",
+    imageAlt: "A bright blue desk with CV pages, a laptop, colorful tulips and turquoise and coral notebooks.",
   },
   home: {
     eyebrow: "IT careers · Career strategy · Future of work",
@@ -606,7 +606,7 @@ const bg: Dict = {
     registration: "За записване и дати — пиши ми.",
     button: "Пиши ми за записване",
     emailSubject: "Записване: Създаване на CV за Senior специалисти",
-    imageAlt: "Близък кадър на ръце, които преглеждат разпечатано CV със синя химикалка върху огряно от слънцето бюро.",
+    imageAlt: "Светло синьо бюро с автобиографии, лаптоп, цветни лалета и тюркоазен и коралов бележник.",
   },
   home: {
     eyebrow: "IT кариери · Кариерна стратегия · Бъдещето на работата",
