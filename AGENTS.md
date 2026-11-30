@@ -35,3 +35,4 @@ use the editor.
 - Pages live under the `/$lang` route segment (`/bg/...`, `/en/...`) and `/` redirects to the default language, so each language has its own crawlable URL and head() metadata.
 - Colors, fonts and gradients are tokens in `src/styles.css`; components use those tokens and button variants instead of raw color classes.
 - Course prices use numeric euro constants shared by the page and tests, so displayed amounts have one source of truth.
+- The shared Logo uses the supplied symbol in the header and complete artwork on a light footer surface; CDN logo URLs use the Lovable hosting origin so external deployments can load them.

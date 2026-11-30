@@ -9,3 +9,7 @@
 - [x] Remove the picture from the Courses page.
 - [x] Restore the original Services page picture; keep the Courses page without a picture.
 - [x] Generate and add a new senior CV course photo.
+
+# Site logo
+- [x] Prepare supplied artwork and browser icon.
+- [x] Add logo to header and footer and verify both languages on desktop and mobile.
