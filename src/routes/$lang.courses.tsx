@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, Mail } from "lucide-react";
 
-import courseImage from "@/assets/senior-cv-course.jpg";
+import courseImage from "@/assets/senior-cv-review.jpg";
 import { ShareButton } from "@/components/site/ShareButton";
 import { Button } from "@/components/ui/button";
 import { asLang, CONTACT_EMAIL, CV_COURSE_PRICE_EUR, getDict, pageHead, pageUrl } from "@/lib/i18n";
