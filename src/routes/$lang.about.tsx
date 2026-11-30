@@ -50,20 +50,6 @@ function AboutPage() {
         </div>
       </section>
 
-      <section className="container-site py-14 sm:py-20 md:py-24">
-        <p className="eyebrow text-primary">{a.countriesTitle}</p>
-        <ul className="mt-6 flex flex-wrap gap-3">
-          {a.countries.map((c) => (
-            <li
-              key={c}
-              className="rounded-full border border-border bg-card px-5 py-2.5 text-sm text-card-foreground shadow-soft"
-            >
-              {c}
-            </li>
-          ))}
-        </ul>
-      </section>
-
       <section className="bg-secondary/60 py-14 sm:py-20 md:py-24">
         <div className="container-site">
           <SectionHeading eyebrow="—" title={a.valuesTitle} />
