@@ -242,6 +242,43 @@
   animation: blink 1.6s ease-in-out infinite;
 }
 
+.company-marquee {
+  mask-image: linear-gradient(to right, transparent, var(--ink) 8%, var(--ink) 92%, transparent);
+}
+
+.company-track {
+  display: flex;
+  width: max-content;
+  animation: company-scroll 48s linear infinite;
+}
+
+.company-group {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
+  white-space: nowrap;
+}
+
+.company-band:hover .company-track {
+  animation-play-state: paused;
+}
+
+@keyframes company-scroll {
+  to { transform: translateX(-25%); }
+}
+
+@media (width >= 40rem) {
+  .company-group { gap: 3.5rem; padding-right: 3.5rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .company-track { animation: none; width: 100%; }
+  .company-group { width: 100%; flex-wrap: wrap; justify-content: center; padding-inline: 1.25rem; gap: 1.5rem; white-space: normal; }
+  .company-group[aria-hidden="true"] { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

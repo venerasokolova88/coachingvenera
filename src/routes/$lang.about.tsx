@@ -50,6 +50,28 @@ function AboutPage() {
         </div>
       </section>
 
+      <section className="company-band overflow-hidden border-y border-ink-border bg-ink py-9 text-ink-foreground sm:py-12" aria-labelledby="recruitment-companies-title">
+        <div className="container-site">
+          <h2 id="recruitment-companies-title" className="text-center font-sans text-sm font-normal leading-relaxed text-ink-muted">
+            {a.recruitmentCompanies.title}
+          </h2>
+        </div>
+        <div className="company-marquee mt-7">
+          <div className="company-track">
+            {[0, 1, 2, 3].map((copy) => (
+              <ul key={copy} className="company-group" aria-hidden={copy !== 0 ? true : undefined}>
+                {a.recruitmentCompanies.names.map((name) => (
+                  <li key={name} className="flex items-center gap-10 font-sans text-xl font-medium sm:gap-14 sm:text-2xl">
+                    <span>{name}</span>
+                    <span className="size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="bg-secondary/60 py-14 sm:py-20 md:py-24">
         <div className="container-site">
           <SectionHeading eyebrow="—" title={a.valuesTitle} />

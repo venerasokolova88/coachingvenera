@@ -117,6 +117,7 @@ export type Dict = {
     bio: string[];
     countriesTitle: string;
     countries: string[];
+    recruitmentCompanies: { title: string; names: string[] };
     valuesTitle: string;
     values: { title: string; text: string }[];
     approachTitle: string;
@@ -564,6 +565,10 @@ const en: Dict = {
       "As a coach, I help individuals gain clarity, confidence, and the tools they need to define and achieve their goals. Clients often share that after our sessions, they feel more grounded, capable, and focused.",
     ],
     countriesTitle: "Where I've worked",
+    recruitmentCompanies: {
+      title: "Over the years, I've recruited for companies such as",
+      names: ["Salesforce", "KPMG", "HP", "Amazon", "Google", "Siemens"],
+    },
     countries: [
       "United States",
       "United Kingdom",
@@ -1043,6 +1048,10 @@ const bg: Dict = {
       "Като коуч помагам на хората да придобият яснота, увереност и инструментите, от които се нуждаят, за да определят и постигнат целите си. Клиентите често споделят, че след нашите сесии се чувстват по-уверени, по-способни и по-фокусирани.",
     ],
     countriesTitle: "Пазари, с които съм работила",
+    recruitmentCompanies: {
+      title: "През годините съм работила по подбор за компании като",
+      names: ["Salesforce", "KPMG", "HP", "Amazon", "Google", "Siemens"],
+    },
     countries: ["САЩ", "Великобритания", "ОАЕ", "Европейски съюз", "Канада", "Швейцария", "Армения", "и други"],
     valuesTitle: "С какво си тръгват клиентите",
     values: [
