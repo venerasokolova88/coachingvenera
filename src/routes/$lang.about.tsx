@@ -61,7 +61,7 @@ function AboutPage() {
             {[0, 1, 2, 3].map((copy) => (
               <ul key={copy} className="company-group" aria-hidden={copy !== 0 ? true : undefined}>
                 {a.recruitmentCompanies.names.map((name) => (
-                  <li key={name} className="flex items-center gap-10 font-sans text-xl font-medium sm:gap-14 sm:text-2xl">
+                  <li key={name} className="flex items-center gap-10 font-sans text-sm font-medium uppercase sm:gap-14 sm:text-base">
                     <span>{name}</span>
                     <span className="size-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
                   </li>
