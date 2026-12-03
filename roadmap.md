@@ -13,3 +13,9 @@
 # Site logo
 - [x] Prepare supplied artwork and browser icon.
 - [x] Add logo to header and footer and verify both languages on desktop and mobile.
+
+# Blog
+- [ ] Store posts in Lovable Cloud (bilingual, draft/published), writable only by Venera.
+- [ ] Public Blog list and post pages in BG and EN, linked from header and footer.
+- [ ] Sign-in and a private writing page where Venera creates, edits, publishes and deletes posts.
+- [ ] Tests and browser check.

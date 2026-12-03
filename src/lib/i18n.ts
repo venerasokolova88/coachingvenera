@@ -53,8 +53,8 @@ export type Dict = {
   locale: string;
   brandTag: string;
   siteName: string;
-  nav: { home: string; about: string; services: string; courses: string; contact: string; book: string; menu: string };
-  meta: { home: PageMeta; about: PageMeta; services: PageMeta; courses: PageMeta; contact: PageMeta };
+  nav: { home: string; about: string; services: string; courses: string; blog: string; contact: string; book: string; menu: string };
+  meta: { home: PageMeta; about: PageMeta; services: PageMeta; courses: PageMeta; blog: PageMeta; contact: PageMeta };
   courses: {
     title: string;
     courseTitle: string;
@@ -137,6 +137,64 @@ export type Dict = {
   };
   footer: { tagline: string; rights: string; explore: string; connect: string };
   share: { button: string; copied: string };
+  blog: {
+    eyebrow: string;
+    title: string;
+    lead: string;
+    empty: string;
+    readMore: string;
+    back: string;
+    notFoundTitle: string;
+    notFoundText: string;
+    errorTitle: string;
+    errorText: string;
+    retry: string;
+    authorLink: string;
+  };
+  authPage: { title: string; lead: string; google: string; lovable: string; error: string; back: string };
+  write: {
+    title: string;
+    lead: string;
+    newPost: string;
+    signedInAs: string;
+    signOut: string;
+    notAuthorTitle: string;
+    notAuthorText: string;
+    empty: string;
+    draft: string;
+    published: string;
+    edit: string;
+    view: string;
+    untitled: string;
+    loading: string;
+    loadError: string;
+    notFound: string;
+    editorNew: string;
+    editorEdit: string;
+    backToList: string;
+    tabBg: string;
+    tabEn: string;
+    fieldTitle: string;
+    fieldExcerpt: string;
+    excerptHint: string;
+    fieldBody: string;
+    bodyHint: string;
+    languageHint: string;
+    saveDraft: string;
+    publish: string;
+    saveChanges: string;
+    unpublish: string;
+    delete: string;
+    deleteTitle: string;
+    deleteText: string;
+    cancel: string;
+    needTitle: string;
+    needContent: string;
+    saved: string;
+    publishedToast: string;
+    deletedToast: string;
+    saveError: string;
+  };
 };
 
 /** Placeholder contact email — replace with Venera's real address. */
@@ -156,11 +214,16 @@ const en: Dict = {
     about: "About",
     services: "Services",
     courses: "Courses",
+    blog: "Blog",
     contact: "Contact",
     book: "Book a call",
     menu: "Menu",
   },
   meta: {
+    blog: {
+      title: "Blog — Venera | Posts and stories on IT careers",
+      description: "Posts and stories from Venera on IT careers, hiring seen from the inside, and moving forward with confidence in the age of AI.",
+    },
     courses: {
       title: "Courses — Venera | CV Creation for Senior Professionals",
       description: "Online CV workshop with Venera: ATS, structure, keywords and measurable achievements. €40. Contact Venera for dates and registration.",
@@ -545,6 +608,71 @@ const en: Dict = {
     connect: "Get in touch",
   },
   share: { button: "Share this page", copied: "Link copied" },
+  blog: {
+    eyebrow: "Blog",
+    title: "Posts and stories",
+    lead: "Thoughts on IT careers, hiring seen from the inside, and moving forward with confidence.",
+    empty: "The first post is on its way. Check back soon.",
+    readMore: "Read the post",
+    back: "All posts",
+    notFoundTitle: "This post isn't available",
+    notFoundText: "It may have been removed, or it isn't published in this language.",
+    errorTitle: "The blog didn't load",
+    errorText: "Please try again in a moment.",
+    retry: "Try again",
+    authorLink: "For the author",
+  },
+  authPage: {
+    title: "Author sign-in",
+    lead: "This page is for Venera. Sign in to write and publish blog posts.",
+    google: "Continue with Google",
+    lovable: "Continue with Lovable",
+    error: "Sign-in didn't work. Please try again.",
+    back: "Back to the blog",
+  },
+  write: {
+    title: "Your posts",
+    lead: "Write a new post, or edit, publish and remove the ones you have.",
+    newPost: "New post",
+    signedInAs: "Signed in as",
+    signOut: "Sign out",
+    notAuthorTitle: "This account can't write posts",
+    notAuthorText: `Only Venera's account (${CONTACT_EMAIL}) can write here. Sign out, then sign in with that account.`,
+    empty: "No posts yet. Write your first one.",
+    draft: "Draft",
+    published: "Published",
+    edit: "Edit",
+    view: "View",
+    untitled: "Untitled",
+    loading: "Loading…",
+    loadError: "This didn't load. Refresh the page to try again.",
+    notFound: "This post doesn't exist.",
+    editorNew: "New post",
+    editorEdit: "Edit post",
+    backToList: "Your posts",
+    tabBg: "Български",
+    tabEn: "English",
+    fieldTitle: "Title",
+    fieldExcerpt: "Short summary",
+    excerptHint: "One or two sentences shown in the list of posts.",
+    fieldBody: "Text",
+    bodyHint: "Leave an empty line between paragraphs. Start a line with ## for a subheading.",
+    languageHint: "A post shows in a language only when it has both a title and text in that language.",
+    saveDraft: "Save as draft",
+    publish: "Publish",
+    saveChanges: "Save changes",
+    unpublish: "Unpublish",
+    delete: "Delete",
+    deleteTitle: "Delete this post?",
+    deleteText: "This can't be undone.",
+    cancel: "Cancel",
+    needTitle: "Add a title in at least one language.",
+    needContent: "To publish, add a title and text in at least one language.",
+    saved: "Saved",
+    publishedToast: "Published",
+    deletedToast: "Post deleted",
+    saveError: "Couldn't save. Please try again.",
+  },
 };
 
 const bg: Dict = {
@@ -557,11 +685,16 @@ const bg: Dict = {
     about: "За мен",
     services: "Услуги",
     courses: "Курсове",
+    blog: "Блог",
     contact: "Контакт",
     book: "Запази разговор",
     menu: "Меню",
   },
   meta: {
+    blog: {
+      title: "Блог — Кариери с Венера | Публикации и истории за IT кариерата",
+      description: "Публикации и истории от Венера за IT кариерата, подбора отвътре и как да вървиш напред с увереност в ерата на AI.",
+    },
     courses: {
       title: "Курсове — Кариери с Венера | Създаване на CV за Senior специалисти",
       description: "Онлайн обучение за успешно CV: ATS, структура, ключови думи и измерими резултати. Цена: 40 евро. Пиши на Венера за дати и записване.",
@@ -945,6 +1078,71 @@ const bg: Dict = {
     connect: "Връзка",
   },
   share: { button: "Сподели страницата", copied: "Линкът е копиран" },
+  blog: {
+    eyebrow: "Блог",
+    title: "Публикации и истории",
+    lead: "Мисли за IT кариерата, подбора отвътре и как да вървиш напред с увереност.",
+    empty: "Първата публикация е на път. Намини отново скоро.",
+    readMore: "Прочети публикацията",
+    back: "Всички публикации",
+    notFoundTitle: "Тази публикация не е налична",
+    notFoundText: "Възможно е да е премахната или да не е публикувана на този език.",
+    errorTitle: "Блогът не се зареди",
+    errorText: "Опитай отново след малко.",
+    retry: "Опитай отново",
+    authorLink: "За автора",
+  },
+  authPage: {
+    title: "Вход за автора",
+    lead: "Тази страница е за Венера. Влез, за да пишеш и публикуваш в блога.",
+    google: "Продължи с Google",
+    lovable: "Продължи с Lovable",
+    error: "Входът не се получи. Опитай отново.",
+    back: "Към блога",
+  },
+  write: {
+    title: "Твоите публикации",
+    lead: "Напиши нова публикация или редактирай, публикувай и премахвай наличните.",
+    newPost: "Нова публикация",
+    signedInAs: "Влязла си като",
+    signOut: "Изход",
+    notAuthorTitle: "Този профил не може да пише публикации",
+    notAuthorText: `Само профилът на Венера (${CONTACT_EMAIL}) може да пише тук. Излез и влез с този профил.`,
+    empty: "Все още няма публикации. Напиши първата.",
+    draft: "Чернова",
+    published: "Публикувана",
+    edit: "Редактирай",
+    view: "Виж",
+    untitled: "Без заглавие",
+    loading: "Зарежда се…",
+    loadError: "Не се зареди. Презареди страницата, за да опиташ отново.",
+    notFound: "Тази публикация не съществува.",
+    editorNew: "Нова публикация",
+    editorEdit: "Редактиране на публикация",
+    backToList: "Твоите публикации",
+    tabBg: "Български",
+    tabEn: "English",
+    fieldTitle: "Заглавие",
+    fieldExcerpt: "Кратко резюме",
+    excerptHint: "Едно-две изречения, които се виждат в списъка с публикации.",
+    fieldBody: "Текст",
+    bodyHint: "Остави празен ред между абзаците. Започни ред с ## за подзаглавие.",
+    languageHint: "Публикацията се показва на даден език само ако има и заглавие, и текст на него.",
+    saveDraft: "Запази като чернова",
+    publish: "Публикувай",
+    saveChanges: "Запази промените",
+    unpublish: "Свали от блога",
+    delete: "Изтрий",
+    deleteTitle: "Да изтрия ли тази публикация?",
+    deleteText: "Това не може да се върне.",
+    cancel: "Отказ",
+    needTitle: "Добави заглавие поне на един език.",
+    needContent: "За да публикуваш, добави заглавие и текст поне на един език.",
+    saved: "Запазено",
+    publishedToast: "Публикувано",
+    deletedToast: "Публикацията е изтрита",
+    saveError: "Не се запази. Опитай отново.",
+  },
 };
 
 export const dictionaries: Record<Lang, Dict> = { bg, en };
@@ -963,6 +1161,7 @@ const PAGE_PATHS: Record<PageKey, string> = {
   about: "about",
   services: "services",
   courses: "courses",
+  blog: "blog",
   contact: "contact",
 };
 

@@ -36,3 +36,6 @@ use the editor.
 - Colors, fonts and gradients are tokens in `src/styles.css`; components use those tokens and button variants instead of raw color classes.
 - Course prices use numeric euro constants shared by the page and tests, so displayed amounts have one source of truth.
 - The shared Logo uses the supplied symbol in the header and complete artwork on a light footer surface; CDN logo URLs use the Lovable hosting origin so external deployments can load them.
+- Blog posts live in the Lovable Cloud `blog_posts` table with `_bg`/`_en` text columns, not in code or `i18n.ts`, because the collection keeps growing; a post is listed in a language only when it has a title and body in it.
+- Public blog reads go through `src/lib/blog.functions.ts` with a publishable-key client; the author's writes use the browser client under RLS (`has_role(auth.uid(), 'admin')`), so the database decides who may write.
+- Signed-in pages sit under `/$lang/_authenticated` (client-rendered) and sign-in is `/$lang/auth` with Google and Lovable only, keeping the per-language URL rule; the author role is granted by a database trigger, never by client code.

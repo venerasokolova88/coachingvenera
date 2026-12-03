@@ -18,6 +18,7 @@ export function SiteHeader({ lang }: { lang: Lang }) {
     { to: "/$lang/about", label: d.nav.about, exact: false },
     { to: "/$lang/services", label: d.nav.services, exact: false },
     { to: "/$lang/courses", label: d.nav.courses, exact: false },
+    { to: "/$lang/blog", label: d.nav.blog, exact: false },
     { to: "/$lang/contact", label: d.nav.contact, exact: false },
   ] as const;
 

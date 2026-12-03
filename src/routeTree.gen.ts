@@ -12,10 +12,16 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LangRouteImport } from './routes/$lang'
 import { Route as LangIndexRouteImport } from './routes/$lang.index'
+import { Route as LangAuthenticatedRouteImport } from './routes/$lang._authenticated'
 import { Route as LangAboutRouteImport } from './routes/$lang.about'
+import { Route as LangAuthRouteImport } from './routes/$lang.auth'
 import { Route as LangContactRouteImport } from './routes/$lang.contact'
 import { Route as LangCoursesRouteImport } from './routes/$lang.courses'
 import { Route as LangServicesRouteImport } from './routes/$lang.services'
+import { Route as LangBlogIndexRouteImport } from './routes/$lang.blog.index'
+import { Route as LangBlogSlugRouteImport } from './routes/$lang.blog.$slug'
+import { Route as LangAuthenticatedWriteIndexRouteImport } from './routes/$lang._authenticated.write.index'
+import { Route as LangAuthenticatedWritePostIdRouteImport } from './routes/$lang._authenticated.write.$postId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -32,9 +38,18 @@ const LangIndexRoute = LangIndexRouteImport.update({
   path: '/',
   getParentRoute: () => LangRoute,
 } as any)
+const LangAuthenticatedRoute = LangAuthenticatedRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => LangRoute,
+} as any)
 const LangAboutRoute = LangAboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangAuthRoute = LangAuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => LangRoute,
 } as any)
 const LangContactRoute = LangContactRouteImport.update({
@@ -52,33 +67,71 @@ const LangServicesRoute = LangServicesRouteImport.update({
   path: '/services',
   getParentRoute: () => LangRoute,
 } as any)
+const LangBlogIndexRoute = LangBlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangBlogSlugRoute = LangBlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => LangRoute,
+} as any)
+const LangAuthenticatedWriteIndexRoute =
+  LangAuthenticatedWriteIndexRouteImport.update({
+    id: '/write/',
+    path: '/write/',
+    getParentRoute: () => LangAuthenticatedRoute,
+  } as any)
+const LangAuthenticatedWritePostIdRoute =
+  LangAuthenticatedWritePostIdRouteImport.update({
+    id: '/write/$postId',
+    path: '/write/$postId',
+    getParentRoute: () => LangAuthenticatedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/$lang': typeof LangRouteWithChildren
   '/$lang/about': typeof LangAboutRoute
+  '/$lang/auth': typeof LangAuthRoute
   '/$lang/contact': typeof LangContactRoute
   '/$lang/courses': typeof LangCoursesRoute
   '/$lang/services': typeof LangServicesRoute
   '/$lang/': typeof LangIndexRoute
+  '/$lang/blog/$slug': typeof LangBlogSlugRoute
+  '/$lang/blog/': typeof LangBlogIndexRoute
+  '/$lang/write/$postId': typeof LangAuthenticatedWritePostIdRoute
+  '/$lang/write/': typeof LangAuthenticatedWriteIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$lang': typeof LangIndexRoute
   '/$lang/about': typeof LangAboutRoute
+  '/$lang/auth': typeof LangAuthRoute
   '/$lang/contact': typeof LangContactRoute
   '/$lang/courses': typeof LangCoursesRoute
   '/$lang/services': typeof LangServicesRoute
-  '/$lang': typeof LangIndexRoute
+  '/$lang/blog/$slug': typeof LangBlogSlugRoute
+  '/$lang/blog': typeof LangBlogIndexRoute
+  '/$lang/write/$postId': typeof LangAuthenticatedWritePostIdRoute
+  '/$lang/write': typeof LangAuthenticatedWriteIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/$lang': typeof LangRouteWithChildren
+  '/$lang/_authenticated': typeof LangAuthenticatedRouteWithChildren
   '/$lang/about': typeof LangAboutRoute
+  '/$lang/auth': typeof LangAuthRoute
   '/$lang/contact': typeof LangContactRoute
   '/$lang/courses': typeof LangCoursesRoute
   '/$lang/services': typeof LangServicesRoute
   '/$lang/': typeof LangIndexRoute
+  '/$lang/blog/$slug': typeof LangBlogSlugRoute
+  '/$lang/blog/': typeof LangBlogIndexRoute
+  '/$lang/_authenticated/write/$postId': typeof LangAuthenticatedWritePostIdRoute
+  '/$lang/_authenticated/write/': typeof LangAuthenticatedWriteIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -86,27 +139,43 @@ export interface FileRouteTypes {
     | '/'
     | '/$lang'
     | '/$lang/about'
+    | '/$lang/auth'
     | '/$lang/contact'
     | '/$lang/courses'
     | '/$lang/services'
     | '/$lang/'
+    | '/$lang/blog/$slug'
+    | '/$lang/blog/'
+    | '/$lang/write/$postId'
+    | '/$lang/write/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/$lang'
     | '/$lang/about'
+    | '/$lang/auth'
     | '/$lang/contact'
     | '/$lang/courses'
     | '/$lang/services'
-    | '/$lang'
+    | '/$lang/blog/$slug'
+    | '/$lang/blog'
+    | '/$lang/write/$postId'
+    | '/$lang/write'
   id:
     | '__root__'
     | '/'
     | '/$lang'
+    | '/$lang/_authenticated'
     | '/$lang/about'
+    | '/$lang/auth'
     | '/$lang/contact'
     | '/$lang/courses'
     | '/$lang/services'
     | '/$lang/'
+    | '/$lang/blog/$slug'
+    | '/$lang/blog/'
+    | '/$lang/_authenticated/write/$postId'
+    | '/$lang/_authenticated/write/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -137,11 +206,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangIndexRouteImport
       parentRoute: typeof LangRoute
     }
+    '/$lang/_authenticated': {
+      id: '/$lang/_authenticated'
+      path: ''
+      fullPath: '/$lang'
+      preLoaderRoute: typeof LangAuthenticatedRouteImport
+      parentRoute: typeof LangRoute
+    }
     '/$lang/about': {
       id: '/$lang/about'
       path: '/about'
       fullPath: '/$lang/about'
       preLoaderRoute: typeof LangAboutRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/auth': {
+      id: '/$lang/auth'
+      path: '/auth'
+      fullPath: '/$lang/auth'
+      preLoaderRoute: typeof LangAuthRouteImport
       parentRoute: typeof LangRoute
     }
     '/$lang/contact': {
@@ -165,23 +248,72 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LangServicesRouteImport
       parentRoute: typeof LangRoute
     }
+    '/$lang/blog/': {
+      id: '/$lang/blog/'
+      path: '/blog'
+      fullPath: '/$lang/blog/'
+      preLoaderRoute: typeof LangBlogIndexRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/blog/$slug': {
+      id: '/$lang/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/$lang/blog/$slug'
+      preLoaderRoute: typeof LangBlogSlugRouteImport
+      parentRoute: typeof LangRoute
+    }
+    '/$lang/_authenticated/write/': {
+      id: '/$lang/_authenticated/write/'
+      path: '/write'
+      fullPath: '/$lang/write/'
+      preLoaderRoute: typeof LangAuthenticatedWriteIndexRouteImport
+      parentRoute: typeof LangAuthenticatedRoute
+    }
+    '/$lang/_authenticated/write/$postId': {
+      id: '/$lang/_authenticated/write/$postId'
+      path: '/write/$postId'
+      fullPath: '/$lang/write/$postId'
+      preLoaderRoute: typeof LangAuthenticatedWritePostIdRouteImport
+      parentRoute: typeof LangAuthenticatedRoute
+    }
   }
 }
 
+interface LangAuthenticatedRouteChildren {
+  LangAuthenticatedWritePostIdRoute: typeof LangAuthenticatedWritePostIdRoute
+  LangAuthenticatedWriteIndexRoute: typeof LangAuthenticatedWriteIndexRoute
+}
+
+const LangAuthenticatedRouteChildren: LangAuthenticatedRouteChildren = {
+  LangAuthenticatedWritePostIdRoute: LangAuthenticatedWritePostIdRoute,
+  LangAuthenticatedWriteIndexRoute: LangAuthenticatedWriteIndexRoute,
+}
+
+const LangAuthenticatedRouteWithChildren =
+  LangAuthenticatedRoute._addFileChildren(LangAuthenticatedRouteChildren)
+
 interface LangRouteChildren {
+  LangAuthenticatedRoute: typeof LangAuthenticatedRouteWithChildren
   LangAboutRoute: typeof LangAboutRoute
+  LangAuthRoute: typeof LangAuthRoute
   LangContactRoute: typeof LangContactRoute
   LangCoursesRoute: typeof LangCoursesRoute
   LangServicesRoute: typeof LangServicesRoute
   LangIndexRoute: typeof LangIndexRoute
+  LangBlogSlugRoute: typeof LangBlogSlugRoute
+  LangBlogIndexRoute: typeof LangBlogIndexRoute
 }
 
 const LangRouteChildren: LangRouteChildren = {
+  LangAuthenticatedRoute: LangAuthenticatedRouteWithChildren,
   LangAboutRoute: LangAboutRoute,
+  LangAuthRoute: LangAuthRoute,
   LangContactRoute: LangContactRoute,
   LangCoursesRoute: LangCoursesRoute,
   LangServicesRoute: LangServicesRoute,
   LangIndexRoute: LangIndexRoute,
+  LangBlogSlugRoute: LangBlogSlugRoute,
+  LangBlogIndexRoute: LangBlogIndexRoute,
 }
 
 const LangRouteWithChildren = LangRoute._addFileChildren(LangRouteChildren)

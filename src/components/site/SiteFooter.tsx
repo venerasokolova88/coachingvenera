@@ -41,6 +41,11 @@ export function SiteFooter({ lang }: { lang: Lang }) {
               </Link>
             </li>
             <li>
+              <Link to="/$lang/blog" params={{ lang }} className={linkClass}>
+                {d.nav.blog}
+              </Link>
+            </li>
+            <li>
               <Link to="/$lang/contact" params={{ lang }} className={linkClass}>
                 {d.nav.contact}
               </Link>
@@ -67,7 +72,12 @@ export function SiteFooter({ lang }: { lang: Lang }) {
           <span>
             © {new Date().getFullYear()} {lang === "bg" ? "Венера" : "Venera"} · {d.brandTag}
           </span>
-          <span>{d.footer.rights}</span>
+          <span className="flex flex-wrap gap-x-5 gap-y-2">
+            <span>{d.footer.rights}</span>
+            <Link to="/$lang/write" params={{ lang }} className="transition-colors hover:text-ink-foreground">
+              {d.blog.authorLink}
+            </Link>
+          </span>
         </div>
       </div>
     </footer>
