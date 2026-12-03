@@ -6,14 +6,11 @@ import { AuthorArea } from "@/components/site/AuthorArea";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { hasLanguage } from "@/lib/blog";
-import { asLang, getDict, type Lang } from "@/lib/i18n";
+import { authorHead, asLang, getDict, type Lang } from "@/lib/i18n";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/$lang/_authenticated/write/")({
-  head: ({ params }) => {
-    const d = getDict(params.lang);
-    return { meta: [{ title: `${d.write.title} — ${d.siteName}` }, { name: "robots", content: "noindex" }] };
-  },
+  head: ({ params }) => authorHead(params.lang),
   component: WritePage,
 });
 

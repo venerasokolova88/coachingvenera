@@ -23,13 +23,10 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Textarea } from "@/components/ui/textarea";
 import { supabase } from "@/integrations/supabase/client";
 import { hasLanguage, slugify, type PostTexts } from "@/lib/blog";
-import { asLang, getDict, LANGS, type Lang } from "@/lib/i18n";
+import { authorHead, asLang, getDict, LANGS, type Lang } from "@/lib/i18n";
 
 export const Route = createFileRoute("/$lang/_authenticated/write/$postId")({
-  head: ({ params }) => {
-    const d = getDict(params.lang);
-    return { meta: [{ title: `${d.write.editorEdit} — ${d.siteName}` }, { name: "robots", content: "noindex" }] };
-  },
+  head: ({ params }) => authorHead(params.lang, true),
   component: EditorPage,
 });
 

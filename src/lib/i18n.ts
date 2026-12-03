@@ -1208,3 +1208,20 @@ export function pageHead(langParam: string | undefined, page: PageKey, imageUrl?
   ];
   return { meta, links };
 }
+
+/** Private writing-page metadata, translated and excluded from search results. */
+export function authorHead(langParam: string | undefined, editor = false) {
+  const d = getDict(langParam);
+  const title = `${editor ? d.write.editorEdit : d.write.title} — ${d.siteName}`;
+  return {
+    meta: [
+      { title },
+      { name: "description", content: d.write.lead },
+      { property: "og:title", content: title },
+      { property: "og:description", content: d.write.lead },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { name: "robots", content: "noindex" },
+    ],
+  };
+}

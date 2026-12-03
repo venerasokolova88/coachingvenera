@@ -1,14 +1,18 @@
-import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
-
+import { createFileRoute, Outlet } from "@tanstack/react-router";
+import { AuthorSignIn } from "@/components/site/AuthorSignIn";
 import { supabase } from "@/integrations/supabase/client";
+import { asLang } from "@/lib/i18n";
 
-// Signed-in pages. The session lives in the browser, so this subtree renders on the client only.
+// Inline sign-in keeps the shared SSR layout at the same URL while the browser session is checked.
 export const Route = createFileRoute("/$lang/_authenticated")({
   ssr: false,
-  beforeLoad: async ({ params }) => {
+  beforeLoad: async () => {
     const { data } = await supabase.auth.getUser();
-    if (!data.user) throw redirect({ to: "/$lang/auth", params: { lang: params.lang } });
-    return { userId: data.user.id, userEmail: data.user.email ?? "" };
+    return { userId: data.user?.id ?? "", userEmail: data.user?.email ?? "" };
   },
-  component: () => <Outlet />,
+  component: AuthorLayout,
 });
+function AuthorLayout() {
+  const { userId } = Route.useRouteContext();
+  return userId ? <Outlet /> : <AuthorSignIn lang={asLang(Route.useParams().lang)} />;
+}

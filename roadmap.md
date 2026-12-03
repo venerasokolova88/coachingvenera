@@ -15,7 +15,8 @@
 - [x] Add logo to header and footer and verify both languages on desktop and mobile.
 
 # Blog
-- [ ] Store posts in Lovable Cloud (bilingual, draft/published), writable only by Venera.
-- [ ] Public Blog list and post pages in BG and EN, linked from header and footer.
-- [ ] Sign-in and a private writing page where Venera creates, edits, publishes and deletes posts.
-- [ ] Tests and browser check.
+- [x] Store posts in Lovable Cloud (bilingual, draft/published), writable only by Venera.
+- [x] Public Blog list and post pages in BG and EN, linked from header and footer.
+- [x] Sign-in and a private writing page where Venera creates, edits, publishes and deletes posts.
+- [x] Tests and public Blog/sign-in browser checks.
+- [ ] Verify creating, editing and publishing while signed in — blocked until Venera signs in (temporary test-account check declined).
