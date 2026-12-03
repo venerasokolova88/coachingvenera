@@ -52,7 +52,7 @@ function AboutPage() {
 
       <section className="company-band overflow-hidden border-y border-ink-border bg-ink py-9 text-ink-foreground sm:py-12" aria-labelledby="recruitment-companies-title">
         <div className="container-site">
-          <h2 id="recruitment-companies-title" className="text-center font-sans text-sm font-normal leading-relaxed text-ink-muted">
+          <h2 id="recruitment-companies-title" className="text-center font-sans text-lg font-normal leading-relaxed text-ink-muted sm:text-xl">
             {a.recruitmentCompanies.title}
           </h2>
         </div>
