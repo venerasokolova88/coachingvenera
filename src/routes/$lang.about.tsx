@@ -72,6 +72,18 @@ function AboutPage() {
         </div>
       </section>
 
+      <section className="bg-reflection py-14 sm:py-20 md:py-24" aria-labelledby="mission-title">
+        <div className="container-site max-w-4xl text-center">
+          <h2 id="mission-title" className="text-3xl font-normal leading-tight text-foreground md:text-[2.6rem]">
+            {a.mission.title}
+          </h2>
+          <p className="mt-7 text-lg leading-relaxed text-muted-foreground">{a.mission.text}</p>
+          <p className="mt-8 border-t border-accent/50 pt-7 font-display text-2xl leading-relaxed text-primary">
+            {a.mission.closing}
+          </p>
+        </div>
+      </section>
+
       <section className="bg-secondary/60 py-14 sm:py-20 md:py-24">
         <div className="container-site">
           <SectionHeading eyebrow="—" title={a.valuesTitle} />

@@ -118,6 +118,7 @@ export type Dict = {
     countriesTitle: string;
     countries: string[];
     recruitmentCompanies: { title: string; names: string[] };
+    mission: { title: string; text: string; closing: string };
     valuesTitle: string;
     values: { title: string; text: string }[];
     approachTitle: string;
@@ -580,6 +581,11 @@ const en: Dict = {
       "& more",
     ],
     valuesTitle: "What clients take away",
+    mission: {
+      title: "My mission",
+      text: "My mission is to help IT professionals build a career that reflects who they are, what matters to them and the life they want to lead. Whether you're taking your first step, seeking a new direction as an experienced specialist or preparing to start your own business, I want you to recognise your strengths and make decisions with clarity and confidence. In a world changing with AI, I believe the way forward begins not with fear, but with understanding your value and a clear plan for your next step.",
+      closing: "You deserve a career shaped by your choices — not your fears.",
+    },
     values: [
       { title: "Clarity", text: "Knowing what you want — and why." },
       { title: "Confidence", text: "Trusting your value and showing it." },
@@ -1054,6 +1060,11 @@ const bg: Dict = {
     },
     countries: ["САЩ", "Великобритания", "ОАЕ", "Европейски съюз", "Канада", "Швейцария", "Армения", "и други"],
     valuesTitle: "С какво си тръгват клиентите",
+    mission: {
+      title: "Моята мисия",
+      text: "Моята мисия е да помагам на IT професионалистите да изграждат кариера, която отразява кои са, какво е важно за тях и как искат да живеят. Независимо дали правиш първата си стъпка, търсиш нова посока като опитен специалист или се подготвяш за собствен бизнес, искам да разпознаваш силните си страни и да вземаш решения с яснота и увереност. В свят, който се променя с AI, вярвам, че пътят напред започва не със страх, а с разбиране на собствената ти стойност и ясен план за следващата стъпка.",
+      closing: "Заслужаваш кариера, водена от твоите избори — не от твоите страхове.",
+    },
     values: [
       { title: "Яснота", text: "Знаеш какво искаш — и защо." },
       { title: "Увереност", text: "Вярваш в стойността си и я показваш." },
